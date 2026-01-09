@@ -1,3 +1,4 @@
+# LEC 1 
 Task: 
 * submit issue in the [Student Wiki repo - issuesLinks to an external site.](https://github.com/bcb420-2026/Student-Wiki/issues) with your github name ( You will not be able to do the following until you have been added to the bcb420 repository so please do not submit your issue last minute )
 * Set up your Student Wiki Page in the repo that you get added to.
