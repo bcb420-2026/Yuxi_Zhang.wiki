@@ -63,3 +63,23 @@ Client:
 ```
 
 Since I create a container using the course image during class time, I will skip to the step: Use your image to create a basic RNotebook
+
+1. Opened http://localhost:8787/ on browser 
+2. Install notebook packages (do this carefully)
+3. Created new R project
+
+In the RStudio Console (not during knitting):
+
+install.packages(
+  c("rmarkdown", "knitr"),
+  repos = "https://cloud.r-project.org"
+)
+
+
+Wait until it fully completes.
+
+Then:
+
+Session → Restart R
+
+Knit your notebook
