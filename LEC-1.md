@@ -65,21 +65,23 @@ Client:
 Since I create a container using the course image during class time, I will skip to the step: Use your image to create a basic RNotebook
 
 1. Opened http://localhost:8787/ on browser 
-2. Install notebook packages (do this carefully)
+2. Entered login info to start R studio 
 3. Created new R project
-
-In the RStudio Console (not during knitting):
-
-install.packages(
-  c("rmarkdown", "knitr"),
-  repos = "https://cloud.r-project.org"
-)
-
-
-Wait until it fully completes.
-
-Then:
-
-Session → Restart R
-
-Knit your notebook
+4. Installed requirements needed for R notebooks 
+> In the R console
+> ```
+> install.packages(
+>   c("rmarkdown", "knitr"),
+>   repos = "https://cloud.r-project.org"
+> )
+> ``` 
+5. Session → Restart R
+6. Implemented matrix in the notebook
+7. Knited the notebook 
+8. On computer terminal: 
+```
+git remote set-url origin https://github.com/bcb420-2026/Yuxi_Zhang.git
+git add path_to_notebook
+git pull origin main --rebase
+git push origin main
+```
