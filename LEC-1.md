@@ -1,5 +1,13 @@
+# During class: 
+* Downloaded Docker with no issues 
+* Used the example from lecture slides (MAC version) and copied onto terminal, waited for a while 
+`docker run -e PASSWORD=changeit
+-v "$(pwd)":/home/rstudio/projects
+-p 8787:8787
+risserlin/bcb420-base-image:winter2024-arm64`
+* This command launches a container using the bcb420 image
 
-Task: 
+# Task - account setup 
 * submit issue in the [Student Wiki repo - issuesLinks to an external site.](https://github.com/bcb420-2026/Student-Wiki/issues) with your github name ( You will not be able to do the following until you have been added to the bcb420 repository so please do not submit your issue last minute )
 * Set up your Student Wiki Page in the repo that you get added to.
 * Start your course journal on your repo wiki.
@@ -8,11 +16,25 @@ Task:
 * create a new image and container from the bcb420 Dockerfile - see - https://hub.docker.com/repository/docker/risserlin/bcb420-base-image
 * Document your progress as a new entry in your journal
 
-During class: 
-* Downloaded Docker with no issues 
-* Used the example from lecture slides (MAC version) and copied onto terminal, waited for a while 
-`docker run -e PASSWORD=changeit
--v "$(pwd)":/home/rstudio/projects
--p 8787:8787
-risserlin/bcb420-base-image:winter2024-arm64`
-* This command launches a container using the bcb420 image
+## Documentation of homework 
+* Accepted invites to repo and student group
+* Created new Yuxi_Zhang repo and this wiki page
+* Linked wiki url to BCB420 repo 
+
+
+# Homework assignment (Journal entry) - Docker
+* Create your own Docker image built from the course base docker image [bcb420-base-imag](https://q.utoronto.ca/(https//hub.docker.com/repository/docker/risserlin/bcb420-base-image)e.
+* Add additional libraries to the image:
+* [DESeq2Links to an external site.](https://bioconductor.org/packages/release/bioc/html/DESeq2.html)
+* [pheatmapLinks to an external site.](https://cran.r-project.org/web/packages/pheatmap/pheatmap.pdf)
+* [enrichplotLinks to an external site.](https://bioconductor.org/packages/release/bioc/html/enrichplot.html)
+* Create a container with your Docker image
+* Use your image to create a basic RNotebook that does the following-
+* create a 5 by 10 matrix of random integers
+* define column names as cond1, cond2, cond3, cond4, cond5, ctrl1, ctrl2, ctrl3, ctrl4, ctrl5
+* define row names as gene1, gene2, gene3 ...
+* Compute the fold change for each gene.
+* Push your Docker file and your basic RNotebook to your github repo
+* Log your progress in your journal
+
+## Documentation of homework assignment 
