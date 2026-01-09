@@ -1,1 +1,0 @@
-https://github.com/bcb420-2026/Yuxi_Zhang/wiki/LEC-1
