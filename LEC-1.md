@@ -1,11 +1,15 @@
 # During class: 
 * Downloaded Docker with no issues 
 * Used the example from lecture slides (MAC version) and copied onto terminal, waited for a while 
+
 `docker run -e PASSWORD=changeit
 -v "$(pwd)":/home/rstudio/projects
 -p 8787:8787
 risserlin/bcb420-base-image:winter2024-arm64`
+
 * This command launches a container using the bcb420 image
+
+***
 
 # Task - account setup 
 * submit issue in the [Student Wiki repo - issuesLinks to an external site.](https://github.com/bcb420-2026/Student-Wiki/issues) with your github name ( You will not be able to do the following until you have been added to the bcb420 repository so please do not submit your issue last minute )
@@ -21,6 +25,7 @@ risserlin/bcb420-base-image:winter2024-arm64`
 * Created new Yuxi_Zhang repo and this wiki page
 * Linked wiki url to BCB420 repo 
 
+***
 
 # Homework assignment (Journal entry) - Docker
 * Create your own Docker image built from the course base docker image [bcb420-base-imag](https://q.utoronto.ca/(https//hub.docker.com/repository/docker/risserlin/bcb420-base-image)e.
