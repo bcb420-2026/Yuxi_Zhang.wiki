@@ -64,10 +64,28 @@ Client:
 
 Since I create a container using the course image during class time, I will skip to the step: Use your image to create a basic RNotebook
 
-1. Opened http://localhost:8787/ on browser 
-2. Entered login info to start R studio 
-3. Created new R project
-4. Installed requirements needed for R notebooks 
+1. Created Dockerfile from terminal 
+``` 
+FROM risserlin/bcb420-base-image:winter2025
+
+RUN R -e "install.packages('BiocManager', repos='http://cran.us.r-project.org')"
+RUN R -e "BiocManager::install(c('DESeq2', 'enrichplot', 'pheatmap'))"
+```
+2. Build the image 
+```
+docker build -t bcb420-r-image .
+```
+3. Run the container 
+```
+docker run -d \
+  -e PASSWORD=changeit \
+  -p 8787:8787 \
+  -v "$(pwd)":/home/rstudio/projects \
+  bcb420-r-image
+```
+4. Opened http://localhost:8787/ on browser, entered login info to start R studio 
+5. Created new R project
+6. Installed requirements needed for R notebooks 
 > In the R console
 > ```
 > install.packages(
@@ -75,10 +93,10 @@ Since I create a container using the course image during class time, I will skip
 >   repos = "https://cloud.r-project.org"
 > )
 > ``` 
-5. Session → Restart R
-6. Implemented matrix in the notebook
-7. Knited the notebook 
-8. On computer terminal: 
+7. Session → Restart R
+8. Implemented matrix in the notebook
+9. Knited the notebook 
+10. To push to repo nn computer terminal: 
 ```
 git remote set-url origin https://github.com/bcb420-2026/Yuxi_Zhang.git
 git add path_to_notebook
