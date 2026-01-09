@@ -1,6 +1,9 @@
 # During class: 
 * Downloaded Docker with no issues 
 * Used the example from lecture slides (MAC version) and copied onto terminal, waited for a while 
+```
+docker pull risserlin/bcb420-base-image:winter2026-arm64
+```
 
 ```
 docker run -e PASSWORD=changeit
@@ -45,3 +48,18 @@ risserlin/bcb420-base-image:winter2024-arm64
 * Log your progress in your journal
 
 ## Documentation of homework assignment 
+
+Verify Docker is installed 
+```
+docker version
+Client:
+ Version:           29.1.3
+ API version:       1.52
+ Go version:        go1.25.5
+ Git commit:        f52814d
+ Built:             Fri Dec 12 14:48:46 2025
+ OS/Arch:           darwin/arm64
+ Context:           desktop-linux
+```
+
+Since I create a container using the course image during class time, I will skip to the step: Use your image to create a basic RNotebook
