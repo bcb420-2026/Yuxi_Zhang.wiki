@@ -77,7 +77,18 @@ Points to remember:
 : Fill in citations missing throughout the journal 
 
 ==== Insights ====
-* Place <nowiki> <ref>...</ref> </nowiki> immediately after the sentence or clause you are citing.
+* Place <nowiki> <ref>URL link</ref> </nowiki> immediately after the sentence to cite
+* To render a numbered reference list automatically, add this to bottom of the page 
+<nowiki> 
+== Notes and References ==
+<references /> 
+</nowiki>
+
+These insights are formed with the help of an AI model. <ref>
+OpenAI. (2026, January 13). ChatGPT (GPT-5 Mini) [Large language model]. Retrieved from https://chat.openai.com
+</ref>
+
+
 
 {{Vspace}}
 
