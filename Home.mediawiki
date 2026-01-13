@@ -6,7 +6,7 @@
 <!-- HTML comments will not be rendered by the wiki. -->
 
 <div class="b1">
-Sample Journal
+= Sample Journal =
 </div>
 
 <!-- To position the table of contents at a particular position, include -->
