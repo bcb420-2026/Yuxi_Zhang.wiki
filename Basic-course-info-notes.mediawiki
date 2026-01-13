@@ -23,7 +23,7 @@ Date started: 2026-01-13; date completed: 2026-01-13
 ;Activity 2
 : Began applying wiki editing concepts to this notebook
 # Changed <code>Edit mode</code> of the markdown file to <code>MediaWiki</code>
-# Organized other pages of the wiki and linked all pages to "HOME" page 
+# Organized other pages of the wiki and linked all pages to "Home" page 
 
 === Conclusion and outlook ===
 
