@@ -58,6 +58,31 @@ Date started: 2026-01-13; date completed: 2026-01-13
 
 ----
 
+== 3. Chapter 4: Plagiarism and academic integrity==
+
+=== 3.1. Activity 1 ===
+: Read through the unit
+
+==== Insights ====
+Points to remember:
+# On Wiki pages, use the text tag to organize your citations.
+# In R code, put your citations directly into the code in a comment.
+# The URL of an image on the Internet is not by itself an adequate reference. Author and context must be shown.
+# All links in references must be to the original source, not to e.g. a blog post about the source.
+# Code that is copied from e.g. stack overflow or similar must be referenced with a link to the post AND the name of the author.
+# Use the APA citation format for this course.
+
+
+=== 3.2 Activity 2 ===
+: Fill in citations missing throughout the journal 
+
+==== Insights ====
+* Place <nowiki> <ref>...</ref> </nowiki> immediately after the sentence or clause you are citing.
+
+{{Vspace}}
+
+
+----
 === Conclusion and outlook ===
 
 * External packages may be required to do more advanced editing in wiki 
