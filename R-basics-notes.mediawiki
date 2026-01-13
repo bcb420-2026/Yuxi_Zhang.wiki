@@ -1,0 +1,54 @@
+= Journal of the "R basics" module  =
+
+;Objective
+: Understand contents within the module, make notes and apply findings to this notebook 
+
+<div class="time-estimate">
+Time estimated: 2 h; time taken: 3 h;  
+Date started: 2026-01-13; date completed: 2026-01-13
+</div>
+
+== Chapter 2: Installing R and RStudio ==
+
+Skipping due to completion in week 1 
+
+== Chapter 3: Setup R to work with it==
+
+=== Progress ===
+
+;Activity 1
+: Read through the notebook
+
+==== Insights ====
+* Set up a working directory by using <code>setwd("/home/rstudio/projects")
+</code>
+
+
+;Activity 2
+: Began applying wiki editing concepts to this notebook
+# Changed <code>Edit mode</code> of the markdown file to <code>MediaWiki</code>
+# Organized other pages of the wiki and linked all pages to "Home" page 
+
+=== Conclusion and outlook ===
+
+* External packages may be required to do more advanced editing in wiki 
+* Most formatting can be done with the Github default editor, so fine to stick to 
+
+{{Vspace}}
+
+----
+
+<!-- Footnotes -->
+==Notes and References==
+<references />
+
+{{Vspace}}
+
+<!-- Category and Footer -->
+[[Category:BCH441-2019_Journal]]
+
+----
+
+{{CC-BY}}
+
+<!-- END -->
