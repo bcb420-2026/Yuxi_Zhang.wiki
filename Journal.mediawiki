@@ -1,8 +1,4 @@
-__NUMBEREDHEADINGS__
-
 = Course Journal =
-
-__TOC__
 
 == Explore Cytoscape ==
 
