@@ -98,7 +98,7 @@ OpenAI. (2026, January 13). ChatGPT (GPT-5 Mini) [Large language model]. Retriev
 
 * External packages may be required to do more advanced editing in wiki 
 * Most formatting can be done with the Github default editor, so fine to stick to 
-
+* Continuous reminders of referencing is needed to ensure no references are lost
 {{Vspace}}
 
 ----
