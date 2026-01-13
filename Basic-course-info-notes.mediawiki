@@ -16,7 +16,7 @@ Date started: 2026-01-13; date completed: 2026-01-13
 ==== Insights ====
 * ''Emphasize text'' by putting two apostrophes on each side <code>''emphasize text'' </code>
 * Break lines without starting a new paragraph using a  <code><br></code>tag
-*  <code>_TOC_</code> forces placing a Table Of Contents at the position of this token rather than its default position, while  <code>_NOTOC_</code> suppresses creation of a Table Of Contents on a page
+*  <code>__TOC__</code> forces placing a Table Of Contents at the position of this token rather than its default position, while  <code>__NOTOC__</code> suppresses creation of a Table Of Contents on a page
 * Header levels are defined by the number of “=” characters before and after the header text
 
 === 1.2 Activity 2 ===
@@ -30,8 +30,6 @@ Date started: 2026-01-13; date completed: 2026-01-13
 
 === 1.2 Activity 3 ===
 : Complete Task 1 and 2: putting contents on User Page
-# 
-
 
 ==== Insights ====
 * Easier to do heading numbers manually 
