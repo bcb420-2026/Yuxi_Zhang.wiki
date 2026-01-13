@@ -5,8 +5,15 @@ This journal is created with the help of [https://meta.wikimedia.org/wiki/Help:H
 
 __NOTOC__
 
+= User page = 
+Name: Yuxi Zhang <br>
+Program: Bioinformatics & Computational Biology (Specialist), Computer Science (Major) <br>
+Year: 4th year undergraduate <br>
+Email: yuxii.zhang@mail.utoronto.ca<br>
 
+Course: BCB420H1 - 2026 Winter
 
+= Journal = 
 
 == WEEK 1 == 
 ===[[LEC‐1|LEC-1]]===
