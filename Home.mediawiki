@@ -1,8 +1,9 @@
 This journal is created with the help of [https://meta.wikimedia.org/wiki/Help:HTML_in_wikitext BCB420 course wiki]
 
-
 <!-- HTML comments will not be rendered by the wiki. -->
 
+
+__NOTOC__
 
 
 
