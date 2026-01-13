@@ -28,6 +28,15 @@ Date started: 2026-01-13; date completed: 2026-01-13
 * Easier to do heading numbers manually 
 * Can link other pages inside the wiki by using <code>[[Page|Text]]</code>
 
+=== 1.2 Activity 3 ===
+: Complete Task 1 and 2: putting contents on User Page
+# 
+
+
+==== Insights ====
+* Easier to do heading numbers manually 
+* Can link other pages inside the wiki by using <code>[[Page|Text]]</code>
+
 {{Vspace}}
 
 ----
