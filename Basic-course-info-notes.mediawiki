@@ -14,10 +14,13 @@ Date started: 2026-01-13; date completed: 2026-01-13
 
 ;Activity 1
 : Read through the notebook
-# Changed <Edit mode> of the markdown file to <MediaWiki>
+
+==== Insights ====
+* f
 
 ;Activity 2
-: Imported and visualized network in Cytoscape.
+: Began applying wiki editing concepts to this notebook
+# Changed <code>Edit mode</code> of the markdown file to <code>MediaWiki</code>
 
 === Conclusion and outlook ===
 
@@ -25,3 +28,21 @@ Date started: 2026-01-13; date completed: 2026-01-13
 * Network analysis requires further exploration.
 * Next: add node attributes and style networks programmatically.
 
+{{Vspace}}
+
+----
+
+<!-- Footnotes -->
+==Notes and References==
+<references />
+
+{{Vspace}}
+
+<!-- Category and Footer -->
+[[Category:BCH441-2019_Journal]]
+
+----
+
+{{CC-BY}}
+
+<!-- END -->
