@@ -1,4 +1,27 @@
-1. changed <Edit mode> to <MediaWiki> 
-2. Referenced https://bcb420-2026.github.io/General_course_prep/journal.html#fn4
-## head
-## header ## 
+= Journal of the "Basic course info" module  =
+
+== Overview ==
+
+;Objective
+: Understand contents within the module, make notes and apply findings to this notebook 
+
+<div class="time-estimate">
+Time estimated: 2 h; time taken: 4 h;  
+Date started: 2026-01-13; date completed: 2026-01-13
+</div>
+
+=== Progress ===
+
+;Activity 1
+: Read through the notebook
+# Changed <Edit mode> of the markdown file to <MediaWiki>
+
+;Activity 2
+: Imported and visualized network in Cytoscape.
+
+=== Conclusion and outlook ===
+
+* Cytoscape visualization is intuitive.
+* Network analysis requires further exploration.
+* Next: add node attributes and style networks programmatically.
+
