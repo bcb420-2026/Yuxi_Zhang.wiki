@@ -1,4 +1,4 @@
-See [this link](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax) for github .md documentation 
-
+1. changed <Edit mode> to <MediaWiki> 
+2. Referenced https://bcb420-2026.github.io/General_course_prep/journal.html#fn4
 ## head
 ## header ## 
