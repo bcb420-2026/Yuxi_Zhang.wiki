@@ -3,15 +3,13 @@ This journal is created with the help of [https://meta.wikimedia.org/wiki/Help:H
 
 <!-- HTML comments will not be rendered by the wiki. -->
 
-<div class="b1">
-= Journal =
-</div>
 
 
 
 
+== WEEK 1 == 
 ===[[LEC-1|LEC-1]]===
-[[Basic-course-info-notes|Basic]]
+===[[Basic-course-info-notes|Basic course info notes]] ===
 
 
 {{Vspace}}
