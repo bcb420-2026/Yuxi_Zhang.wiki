@@ -10,7 +10,7 @@ Date started: 2026-01-13; date completed: 2026-01-13
 
 == 1. Chapter 2: Wiki - Editing ==
 
-=== 1.1. Activity 1 ===
+=== 1.1 Activity 1 ===
 : Read through the unit
 
 ==== Insights ====
@@ -19,7 +19,7 @@ Date started: 2026-01-13; date completed: 2026-01-13
 *  <code>_TOC_</code> forces placing a Table Of Contents at the position of this token rather than its default position, while  <code>_NOTOC_</code> suppresses creation of a Table Of Contents on a page
 * Header levels are defined by the number of “=” characters before and after the header text
 
-=== 1.2. Activity 2 ===
+=== 1.2 Activity 2 ===
 : Began applying wiki editing concepts to this notebook
 # Changed <code>Edit mode</code> of the markdown file to <code>MediaWiki</code>
 # Organized other pages of the wiki and linked all pages to "Home" page 
@@ -32,22 +32,27 @@ Date started: 2026-01-13; date completed: 2026-01-13
 
 ----
 
-== Chapter 3: Your Course Journal==
+== 2. Chapter 3: Your Course Journal==
 
-=== Progress ===
-
-;Activity 1
-: Read through the notebook
+=== 2.1. Activity 1 ===
+: Read through the unit
 
 ==== Insights ====
-* Easier to do heading numbers manually 
-* Can link other pages inside the wiki by using <code>[[Page|Text]]</code>
+* Use decimal system - like 1, 1.1, 1.2, 2, 3 etc for headings 
+* Need to document results and conclusions in the journal 
+* For next tasks, add a link to the new page if applicable
+* Always markup code using the GeSHi extension
+
+=== 2.2 Activity 2 ===
+: Began applying concepts to the entire journal 
+# Added time estimates to this journal entry 
+# Used journal template provided on "Home" page 
 
 
-;Activity 2
-: Began applying wiki editing concepts to this notebook
-# Changed <code>Edit mode</code> of the markdown file to <code>MediaWiki</code>
-# Organized other pages of the wiki and linked all pages to "Home" page 
+==== Insights ====
+* Past journal entries from HW-1 is lacking some sections 
+* Falled back to using  <nowiki> "<pre> Code here  </pre>" </nowiki> for code blocks 
+* Escape code tag using "nowiki"
 
 {{Vspace}}
 
