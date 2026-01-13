@@ -8,28 +8,25 @@ Time estimated: 2 h; time taken: 3 h;
 Date started: 2026-01-13; date completed: 2026-01-13
 </div>
 
-== Chapter 2: Wiki - Editing ==
+== 1. Chapter 2: Wiki - Editing ==
 
-
-=== Progress ===
-
-;Activity 1
-: Read through the notebook
+=== 1.1. Activity 1 ===
+: Read through the unit
 
 ==== Insights ====
-* Easier to do heading numbers manually 
-* Can link other pages inside the wiki by using <code>[[Page|Text]]</code>
+* ''Emphasize text'' by putting two apostrophes on each side <code>''emphasize text'' </code>
+* Break lines without starting a new paragraph using a  <code><br></code>tag
+*  <code>_TOC_</code> forces placing a Table Of Contents at the position of this token rather than its default position, while  <code>_NOTOC_</code> suppresses creation of a Table Of Contents on a page
+* Header levels are defined by the number of “=” characters before and after the header text
 
-
-;Activity 2
+=== 1.2. Activity 1 ===
 : Began applying wiki editing concepts to this notebook
 # Changed <code>Edit mode</code> of the markdown file to <code>MediaWiki</code>
 # Organized other pages of the wiki and linked all pages to "Home" page 
 
-=== Conclusion and outlook ===
-
-* External packages may be required to do more advanced editing in wiki 
-* Most formatting can be done with the Github default editor, so fine to stick to 
+==== Insights ====
+* Easier to do heading numbers manually 
+* Can link other pages inside the wiki by using <code>[[Page|Text]]</code>
 
 {{Vspace}}
 
@@ -59,6 +56,10 @@ Date started: 2026-01-13; date completed: 2026-01-13
 : Began applying wiki editing concepts to this notebook
 # Changed <code>Edit mode</code> of the markdown file to <code>MediaWiki</code>
 # Organized other pages of the wiki and linked all pages to "Home" page 
+
+{{Vspace}}
+
+----
 
 === Conclusion and outlook ===
 
