@@ -1,14 +1,15 @@
 = Journal of the "Basic course info" module  =
 
-== Chapter 2: Wiki - Editing ==
-
 ;Objective
 : Understand contents within the module, make notes and apply findings to this notebook 
 
 <div class="time-estimate">
-Time estimated: 30 min; time taken: 30 min;  
+Time estimated: 2 h; time taken: 3 h;  
 Date started: 2026-01-13; date completed: 2026-01-13
 </div>
+
+== Chapter 2: Wiki - Editing ==
+
 
 === Progress ===
 
