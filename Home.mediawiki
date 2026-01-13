@@ -1,3 +1,6 @@
+# Your Course Journal {#journal}
+
+[HTML in wikitext](https://meta.wikimedia.org/wiki/Help:HTML_in_wikitext)
 
 [LEC 1](https://github.com/bcb420-2026/Yuxi_Zhang/wiki/LEC-1)
 
