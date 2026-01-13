@@ -16,6 +16,7 @@ This journal is created with the help of [https://meta.wikimedia.org/wiki/Help:H
 == WEEK 2 == 
 ===[[LEC‐2|LEC-2]]===
 === [[R basics notes | R basics notes]]===
+=== [[Bioinfo Basics notes | Bioinfo Basics notes]]===
 
 {{Vspace}}
 
