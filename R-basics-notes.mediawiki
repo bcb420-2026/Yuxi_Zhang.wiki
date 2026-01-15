@@ -9,8 +9,20 @@ Date started: 2026-01-13; date completed: 2026-01-13
 </div>
 
 == Chapter 2: Installing R and RStudio ==
-
+=== Installation of R, R-studio, Docker ===
 Skipping due to completion in week 1 
+
+=== Packages in R === 
+* To list all packages installed on computer <code>library()</code> 
+* To see which ones are currently loaded <code>search()</code> 
+* Say you want to install the "seqinr" package 
+<pre> 
+install.packages("seqinr",repos="https://cran.rstudio.com/")   # to install
+library(help="seqinr")    # to launch a window with the package info 
+library(seqinr)   # to load the package
+ls("package:seqinr")    # to see list of functions available in the package 
+seqinr::a("Tyr")     # to run the function called "a" 
+</pre>
 
 == Chapter 3: Setup R to work with it==
 == Chapter 4: Console, Scripts and Notebooks==
@@ -22,8 +34,92 @@ Skipping due to completion in week 1
 * To find more info on a function, do <code>help(func)</code> or <code>?func</code> 
 
 === Task 11 ===
-* Order of operations remain <code> 5 + 1 / 2 
-[1] 5.5 </code>
+Mathematical operations:
+* Order of operations remain 
+<pre> 5 + 1 / 2 
+[1] 5.5 </pre>
+* 2^3 # Exponentiation
+* 7 %% 2  # Modulo operation (remainder of integer division)
+* 7 %/% 2 # Integer division
+
+Logical operations:
+* ! TRUE becomes FALSE
+
+<pre>
+> TRUE & TRUE
+[1] TRUE
+> TRUE & FALSE
+[1] FALSE
+> FALSE & FALSE
+[1] FALSE
+</pre>
+
+<pre>
+> TRUE | TRUE
+[1] TRUE
+> TRUE | FALSE
+[1] TRUE
+> FALSE | FALSE
+[1] FALSE</pre>
+
+Numbers operations 
+* To assign a list of numbers to variable name "numbers" 
+<pre>
+numbers <- c(16, 20, 3, 5, 9)
+</pre>
+* To get the last index of "numbers"
+<pre>
+lastNum <- tail(numbers, 1)
+</pre>
+* To randomly sample 5 numbers in between 1 and 20 
+<pre>
+numbers <- sample(1:20, 5)
+</pre>
+
+== Chapter 7: R scalars and vectors==
+=== Data types === 
+* Vectors: must contain same data type, 1D
+* Matrices: vectors with multiple dimensions
+* Data frames: columns are like vectors, columns must have the same length, columns can have different data types 
+* Lists: can contain any data type, including matrices, functions, dfs, lists 
+
+=== Scalar data ===
+Single numbers, vectors of length 1 
+<pre>
+typeof(TRUE)
+## [1] "logical"
+class(3L)
+## [1] "integer"
+mode(print)
+## [1] "function"
+</pre> 
+* Note: integers are floats by default, need to use integer notation to type-class it into integer by 
+<code>class(3L)</code> or <code>class(as.integer(3))</code> 
+
+=== Vectors ===
+* The c() function concatenates elements into a vector
+<pre>
+f <- c(1, 1, 3, 5, 8, 13, 21)
+length(f)
+## [1] 7
+</pre>
+
+* Vectors of different element types are silently coerced to "character" type 
+<pre>
+(mixed_type <- c(1, 2.0, "3", TRUE))  
+class(mixed_type)
+## [1] "character"
+</pre>
+
+=== Subsetting === 
+* myVec[1] gets the element in the 1st inde 
+* 1:4 is the range operator which returns: 1 2 3 4   
+* can use myVec[1:4] to get elements in that range 
+* same as backwards myVec[4:1]
+Negative indices omit elements:
+* ( a <- -(1:4) ) returns: -1 -2 -3 -4
+* then to 
+ 
 === Conclusion and outlook ===
 
 * External packages may be required to do more advanced editing in wiki 
