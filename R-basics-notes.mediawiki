@@ -129,9 +129,49 @@ class(mixed_type)
 
 ;Subsetting by name
 * If the vector has named elements, vectors of names can be used exactly like index vectors:
-* For median <code>summary(myVec)["Median"]<\code> 
-* For max and min numbers summary(myVec)[c("Max.", "Min.")]
+* For median <code>summary(myVec)["Median"]</code>
+* For max and min numbers <code>summary(myVec)[c("Max.", "Min.")]</code>
 
+
+;Extending vectors 
+* Say we have <code>( x <- 1:3 )</code> 
+* To add 4 to the fourth index <code>x[4] <- 4</code>
+* You can add to any index you would like. R will fill the intermediary spots with NA 
+* And remove with negative indexing
+<pre>
+x[7] <- 7; x
+## [1]  1  2  3  4 NA NA  7
+length(x)
+## [1] 7
+( x <- x[-(5:6)] )
+## [1] 1 2 3 4 7
+</pre>
+
+=== Vectorized operations  === 
+* To add 1 to all elements in a vector do <code>myVec + 1</code> 
+* To divide every element of one vector by another of the same length do <code>c <- a/b</code>
+
+=== Matrices === 
+* To make a vector into a matrix of dimension 2x6 
+<pre>
+( a <- 1:12 )
+##  [1]  1  2  3  4  5  6  7  8  9 10 11 12
+dim(a) <- c(2,6)
+a
+##      [,1] [,2] [,3] [,4] [,5] [,6]
+## [1,]    1    3    5    7    9   11
+## [2,]    2    4    6    8   10   12
+</pre> 
+* Alternatively, we can make matrices using: 
+<pre>
+( a  <- 1:4 )
+( b  <- 5:8 )
+( m1 <- rbind(a, b) )
+##   [,1] [,2] [,3] [,4]
+## a    1    2    3    4
+## b    5    6    7    8
+</pre>
+* also with matrix() or array() 
 
 
 === Conclusion and outlook ===
