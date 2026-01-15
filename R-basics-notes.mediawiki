@@ -173,7 +173,47 @@ a
 </pre>
 * also with matrix() or array() 
 
+=== Data frames ===
+* Usually the result of reading external data from an input file is a data frame
+<pre>
+( plasmidData <- read.table(
+                    file.path("data_files","plasmidData.tsv"),
+                    sep="\t",
+                    header=TRUE,
+                    stringsAsFactors = FALSE) )
+</pre>
 
+* To retrieve the row called "pBR322" do:
+<pre> 
+plasmidData["pBR322", ]  
+##          Name Size   Marker   Ori                Sites
+## pBR322 pBR322 4361 Amp, Tet ColE1 EcoRI, ClaI, HindIII
+</pre>
+
+* To retrieve the second column 
+<pre>
+plasmidData[ , 2]        
+## [1] 2686 4361 4245
+</pre> 
+
+* To retrieve the column called "size"
+<pre>
+plasmidData[ , "Size"]  
+## [1] 2686 4361 4245
+</pre> 
+
+* To remove the second row
+<code> plasmidData <- plasmidData[-2, ] </code> 
+
+* To add a new row from scratch 
+<pre>
+plasmidData <- rbind(plasmidData, 
+                     data.frame(Name = "pMAL-p5x", Size = 5752,
+                                Marker = "Amp",Ori = "pMB1",
+                                Sites = "SacI, AvaI, ..., HindIII",
+                                stringsAsFactors = FALSE))
+objectInfo(plasmidData)
+</pre> 
 === Conclusion and outlook ===
 
 * External packages may be required to do more advanced editing in wiki 
