@@ -1,0 +1,67 @@
+== Chapter 2: Abstractions for Bioinformatics ==  
+
+* Working with abstractions implies we are no longer manipulating the biological entity, but its representation. 
+
+* Since the properties of biomolecules derive from their molecular structure, and structure is determined by the sequence of monomer types in the heterocopolymer, sequence is the most general abstraction of a gene or protein. 
+
+<img width="755" height="464" alt="Screenshot 2026-01-15 at 7 34 13 PM" src="https://github.com/user-attachments/assets/8e07f8d1-69d2-41c2-aab7-470da8124efc" />
+
+<img width="811" height="615" alt="Screenshot 2026-01-15 at 7 35 02 PM" src="https://github.com/user-attachments/assets/a0b9f2d9-9074-4749-85dc-0868974c09f5" />
+
+== Chapter 3: Storing Data ==  
+
+;Storage options:
+
+1. Text files 
+* Simple and flexible
+* Poor for querying and automation
+* Manual analysis becomes tedious as data grows
+
+2. Spreadsheets 
+* Easy to edit and view
+* Limited scalability and complex querying
+* Risk of data corruption (e.g., gene names converted to dates)
+
+3. R dataframes and lists 
+* Use data frames and lists to model relational data
+* Supports querying, analysis, and persistence (save() / load())
+* Suitable for small–medium datasets and single-user workflows
+
+* To view number of rows of df called "proteins" <code>nrow(proteins)</code>  
+* To extract elements of "name" column <code>proteins[,"name"]</code>
+* To view number of rows without "Ankyrin" (column) element <code> sum(proteins[,"Ankyrin"] == "")</code>
+* Save proteins df as a file, delete it from memory, check if it exists, load it back in 
+<pre>
+save(proteins, file="proteinData.Rda")
+rm(proteins)
+if(!exists("proteins")){
+  paste("Error: object 'proteins' not found")
+}  
+load("proteinData.Rda")
+</pre> 
+
+4. MySQL
+* Designed for large-scale, multi-user data
+* Support concurrency, scalability, and ACID guarantees
+* Require additional setup and software
+
+5. Protein Data Model
+<img width="960" height="720" alt="image" src="https://github.com/user-attachments/assets/f7a59b8d-caed-4504-89c4-828da8f02116" />
+* Entities: Protein, Taxonomy, Feature annotations
+* Attributes = columns; records = rows
+* Relationships based on primary keys (1 → many)
+* Can be implemented in R or SQL-based systems
+
+== Chapter 4: Bioinformatics Databases ==
+A "Database system":
+* More than data storage: includes user interfaces, query processing, schema validation, transaction management, and metadata handling.
+* Learning-unit R databases implement these features in a minimal form
+
+User Categories:
+* Normal users: GUI-based access (e.g., NCBI, EBI web forms).
+* Applications: High-throughput, automated access; require APIs and stable accession keys.
+* Databases / Information systems: Cross-database access; require consistent identifiers and libraries (e.g., R packages).
+* DBA (Database Administrator): Command-line or admin interfaces for schema management, permissions, performance tuning.
+* In R learning units: no role separation; all access via R scripts/command line.
+
+== Chapter 5: The NCBI Database and Services == 
