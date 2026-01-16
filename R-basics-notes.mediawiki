@@ -173,7 +173,7 @@ a
 </pre>
 * also with matrix() or array() 
 
-=== Data frames ===
+== Chapter 8: Data frames ==
 * Usually the result of reading external data from an input file is a data frame
 <pre>
 ( plasmidData <- read.table(
@@ -214,6 +214,140 @@ plasmidData <- rbind(plasmidData,
                                 stringsAsFactors = FALSE))
 objectInfo(plasmidData)
 </pre> 
+
+== Chapter 9: Lists == 
+* Lists are created with the list() function
+* Components are accessed through their index in double square brackets, or through their name, using the “$” operator, if the name has been defined
+
+<pre>
+pUC19 <- list(size=2686, marker="ampicillin", ori="ColE1", accession="L01397", BanI=c(235, 408, 550, 1647) )
+pUC19[[1]]
+## [1] 2686
+pUC19[[2]]
+## [1] "ampicillin"
+pUC19$ori
+## [1] "ColE1"
+pUC19$BanI[2]
+## [1] 408
+</pre>
+
+==== Task 19 ==== 
+
+<pre>
+> pACYC184 <- list(size=4245, marker=c("Tet", "Cam", ori="p15A"))
+> pACYC184
+$size
+[1] 4245
+
+$marker
+                 ori 
+ "Tet"  "Cam" "p15A" 
+</pre>
+
+<pre>
+> plasmidDB <- list()
+> plasmidDB[[“pUC19”]] <- pUC19
+</pre>
+
+<pre>
+> plasmidDB[["pACYC184"]] <- pACYC184
+</pre>
+
+<pre>
+> plasmidDB[["pBR322"]] <- list(size=4361, marker=c("Amp", "Tet"), ori="ColE1")
+</pre>
+
+<pre>
+> plasmidDB[["pACYC184"]]
+NULL
+</pre>
+
+<pre>
+> plasmidDB[["pACYC184"]]
+NULL
+</pre>
+
+TO BE COMPLETED ^ 
+
+== Chapter 10: Subsetting and filtering R objects == 
+
+* [ ] “extracts” one or more elements defined within the brackets;
+* [[ ]] “extracts” a single element defined within the brackets;
+* $ “extracts” a single named element.
+* “Elements” are not necessarily scalars, but can apply to a row, column, or more complex data structure. But a “single element” can’t be a range, or collection.
+
+* we can extract more than one row by specifying the rows we want in a vector, this extracts the 1st and 2nd rows 
+<code>plasmidData[c(1, 2), ]</code> 
+
+* To extract the elements of the "Name" column
+<code>plasmidData$Name</code> 
+
+* To extract the elements of the "Ori" column that is not "ColE1"  
+<code>plasmidData$Name[plasmidData$Ori != "ColE1"]</code> 
+
+* To produce a vector of BOOLEAN values
+<pre>
+> plasmidData$Ori != "ColE1"
+[1] FALSE FALSE  TRUE
+</pre>
+
+* To filter for TRUE values in a column (filters for "Name" elements with "Size" as above 3000) 
+<pre> 
+plasmidData$Size > 3000
+## [1] FALSE  TRUE  TRUE
+plasmidData$Name[plasmidData$Size > 3000]
+## [1] "pBR322"   "pACYC184"
+</pre> 
+
+* To sort an object by some value (sorts by "Size") 
+<pre>
+order(plasmidData$Size)
+## [1] 1 3 2
+plasmidData[order(plasmidData$Size), ]
+##       Name Size   Marker   Ori                                         Sites
+## 1    pUC19 2686      Amp ColE1 EcoRI, SacI, SmaI, BamHI, XbaI, PstI, HindIII
+## 3 pACYC184 4245 Tet, Cam  p15A                                 ClaI, HindIII
+## 2   pBR322 4361 Amp, Tet ColE1 
+</pre> 
+
+* To search for substrings in strings and return a vector of indices (finds indices of rows that contain "Tet" 
+<code>grep("Tet", plasmidData$Marker)</code> 
+
+* To extract the rows in the dataframe containing a substring 
+<pre>
+plasmidData[grep("Tet", plasmidData$Marker), ]
+##       Name Size   Marker   Ori                Sites
+## 2   pBR322 4361 Amp, Tet ColE1 EcoRI, ClaI, HindIII
+## 3 pACYC184 4245 Tet, Cam  p15A        ClaI, HindIII
+plasmidData[grep("Tet", plasmidData$Marker), "Ori"]
+## [1] "ColE1" "p15A"
+</pre> 
+
+== Chapter 11:  Control structures of R == 
+Syntax for if statements: 
+<pre>
+# Code pattern
+if (<conditional expression evaluates to TRUE>) {
+    <execute this block>
+} else if (<expression evaluates to TRUE>) {
+    <execute this block>
+} else {
+    <execute this block>
+}
+</pre> 
+
+To join logical expressions:
+* | is for “or”
+* & is for “and”
+* The single operators are “vectorized” whereas the doubled operators short-circuit
+* This means if you apply the single operators to a vector, you get a vector of results
+* But && and || stops at the first FALSE 
+* Bottom line: always use || and && in control structures (in if statements)
+
+== Chapter 12: R functions == 
+
+Built-in R functions example <code>sin(30 * pi/180)</code> 
+
 === Conclusion and outlook ===
 
 * External packages may be required to do more advanced editing in wiki 
