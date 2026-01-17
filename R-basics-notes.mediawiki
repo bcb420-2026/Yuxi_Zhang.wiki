@@ -173,6 +173,20 @@ a
 </pre>
 * also with matrix() or array() 
 
+=== Insights === 
+We often encounter the idiom <code>x <- unlist(strsplit(mySeq, ""))</code>
+;The Technical Reason
+* In R, a function that takes a vector as input and returns one result per element must use a list if those results have different lengths.
+* When you split a string, R doesn't know how many pieces will be created. 
+* If you pass a vector of two strings to strsplit():"MAPK" (4 characters)"AKT" (3 characters), The function must return a list where the first element is a vector of length 4 and the second is a vector of length 3. 
+* If it returned a standard vector or a matrix, the data wouldn't fit because the lengths are unequal.
+;Why unlist() is needed
+* When you are only working with one string (like mySeq), strsplit() still follows its default behavior and wraps the result in a list of length 1.
+* strsplit(mySeq, "") $\rightarrow$ A List containing one Vector: <code>[[1]] "M" "S" "S" "Y"</code> 
+* unlist(...) Flattens that list into a simple Vector: "M" "S" "S" "Y"
+
+
+
 == Chapter 8: Data frames ==
 * Usually the result of reading external data from an input file is a data frame
 <pre>
