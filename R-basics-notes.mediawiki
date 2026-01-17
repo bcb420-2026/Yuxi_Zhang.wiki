@@ -125,7 +125,7 @@ class(mixed_type)
 ;Subsetting by boolean vectors
 * <code>myVec > 4</code> returns a vector of logical elements reflecting whether each element is larger than 4: <code>FALSE FALSE FALSE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE  TRUE</code>
 * We can use this logical vector to extract only elements for which the logical expression evaluates as TRUE <code>myVec[myVec > 4]</code>: <code>5  8 13 21 34 55 89</code>
-* To get a list of odd numbers in between 1 and 20: <code>1  3  5  7  9 11 13 15 17 19</code> 
+* To get a list of odd numbers in between 1 and 20: <code>(1:20)[c(TRUE, FALSE)]</code> evaluates to 1  3  5  7  9 11 13 15 17 19
 
 ;Subsetting by name
 * If the vector has named elements, vectors of names can be used exactly like index vectors:
@@ -184,6 +184,7 @@ We often encounter the idiom <code>x <- unlist(strsplit(mySeq, ""))</code>
 * When you are only working with one string (like mySeq), strsplit() still follows its default behavior and wraps the result in a list of length 1.
 * strsplit(mySeq, "") $\rightarrow$ A List containing one Vector: <code>[[1]] "M" "S" "S" "Y"</code> 
 * unlist(...) Flattens that list into a simple Vector: "M" "S" "S" "Y"
+
 
 
 
