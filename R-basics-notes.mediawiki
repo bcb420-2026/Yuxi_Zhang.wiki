@@ -246,6 +246,19 @@ pUC19$BanI[2]
 ## [1] 408
 </pre>
 
+To get mean of all the sequence lengths in the list
+<pre>
+> tf <- list(
++     list(name="TF1", seqLen=3884),
++     list(name="TF2", seqLen=1182)
++ )
+> 
+> mean(sapply(tf, function(x) x$seqLen))
+[1] 2533
+</pre>
+
+function(x) x$seqLen defines how to extract the seqLen field from each element of a list when iterating with sapply(). The argument x represents one element of the list at a time.
+
 ==== Task 19 ==== 
 
 <pre>
