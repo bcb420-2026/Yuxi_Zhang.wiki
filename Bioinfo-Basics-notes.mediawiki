@@ -63,5 +63,28 @@ User Categories:
 * Databases / Information systems: Cross-database access; require consistent identifiers and libraries (e.g., R packages).
 * DBA (Database Administrator): Command-line or admin interfaces for schema management, permissions, performance tuning.
 * In R learning units: no role separation; all access via R scripts/command line.
+<img width="624" height="366" alt="Screenshot 2026-01-20 at 12 33 54 PM" src="https://github.com/user-attachments/assets/1f02d2b9-4ea8-4957-94b4-9cc494e87b43" />
+
+* The query system evaluates all interaction requests and translates them into commands for the storage engine.
+* The storage management is responsible for the transactions of the data: adding new data, modifying / deleting data. 
+
+* Primary databases are archives of experimental results
+    - GenBank (nucleic acid sequences) 
+    - dbEST (expressed sequence tags - mRNA fragments)
+    - PDB (macromolecular structure) 
+    - PubMed (publications) 
+* Secondary databases curate compilations and interpretations 
+    - SwissProt (protein sequence + annotation) 
+    - RefSeq (non-redundant, annotated set of sequences at Genbank) 
+    - UniGene (clusters of ESTs)
+    - PDBsum (structure annotations)
+    - KEGG (pathways curated from review articles) 
+    - OMIM (genetic disease reviews) 
 
 == Chapter 5: The NCBI Database and Services == 
+
+* The NCBI (National Center for Biotechnology Information) is one of the largest providers of data for genomics and molecular biology (EBI is another) 
+* It includes GenBank nucleic acid sequence database and PubMed database of citations 
+* Other systems it has implemented includes BLAST, RefSeq 
+* Contains protein databases like references from SwissProt (corss-reference into UniProt - the huge protein sequence database maintained by EBI) 
+
