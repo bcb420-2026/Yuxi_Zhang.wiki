@@ -1,1 +1,64 @@
-ff
+Class content: Quiz and lecture material - types of expressio data
+
+= Lecture notes =
+
+== Introduction to Gene Expression Analysis == 
+Gene expression analysis explores the state of a cell at a given time by measuring Various biomolecules.
+* Genomics: Large-scale analysis of the genome.
+* Scale: Transitioning from analyzing a handful of genes to thousands or tens of thousands of genes simultaneously.
+* Goal: Translating massive amounts of data "signals" into meaningful biological insights.
+
+== Types of Expression Data ==
+* Microarray 
+* Bulk RNASeq
+* Single Cell RNASeq 
+* Protein Expression data using Mass Spec 
+
+== Microarray Expression Basics == 
+Microarrays are a mature technology for measuring gene expression.
+* Mechanism: DNA spots (probes) are fixed on a solid surface.
+* Hybridization: Labeled sample DNA/RNA in solution binds to matching sequences on the surface.
+* Quantification: The amount of signal (e.g., fluorescence) at 
+
+
+<img width="400" height="264" alt="Screenshot 2026-01-23 at 6 11 40 PM" src="https://github.com/user-attachments/assets/f670e5ef-df10-43de-9658-02c464a8a0e2" />
+
+== Bulk RNASeq Analysis == 
+Bulk RNASeq is the current standard for transcriptomics and is recommended for course assignments due to its mature technology and manageable data size.
+
+A. Experimental Design Parameters 
+
+Sample Preparation:
+* Oligo-dT enrichment: Enriches for mRNA by targeting the polyA tail.
+* Ribosomal RNA (rRNA) depletion: Removes abundant rRNA to focus on other RNA types.
+
+* Read Depth: The total number of sequence reads per sample (typically 10–30 million).
+* Read Lengths: Should be long enough to identify a transcript uniquely; extra length is often unnecessary for differential expression.
+* Single- vs. Paired-end: Paired-end reads provide better coverage but may not be strictly required for simple differential expression counts.
+
+B. Data Processing Pipeline
+
+1. Quality Control (QC): Checking raw read quality using tools like FastQC or MultiQC and trimming bad bases/adapters with Trimmomatic or Cutadapt.
+2. Alignment & Assembly: Mapping FASTQ files (raw sequencer output) to a reference genome/transcriptome using tools like STAR, HISAT, or TopHat.
+3. Quantification: Counting reads associated with each gene.
+
+Metrics:
+* RPKM/FPKM: Reads/Fragments Per Kilobase Million; accounts for gene length and library size.
+* TPM: Transcripts Per Million; preferred over RPKM as it makes the sum of all transcripts equal across samples.
+* Raw Counts: Often preferred for downstream statistical analysis in the community.
+
+4. Normalization & Filtering: Removing technical biases (e.g., low abundance genes) using methods like Trimmed Mean of M-values (TMM).
+
+== Specialized RNASeq == 
+
+* Single Cell RNASeq (scRNA-seq): A high-scale version of bulk RNASeq that measures expression in individual cells.
+* Platforms: dominated by Illumina short-read technology (approx. 95%), though long-read and direct-read platforms exist
+
+=== Key Term Definitions === 
+
+* Transcriptomics: The study of the transcriptome—the complete set of RNA transcripts produced by the genome.
+* FASTQ File: A standard text-based format for storing biological sequences and their corresponding quality scores.
+* SAM/BAM: SAM (Sequence Alignment Map) is a text format for storing aligned reads; BAM is its compressed binary version.
+* Differential Expression: The process of identifying genes that show statistically significant differences in expression levels between different conditions.
+* Hybridization: The process where two complementary single-stranded DNA or RNA molecules bond to form a double-stranded molecule.
+* Mass Spectrometry: An analytical technique used to identify and quantify proteins based on the mass-to-charge ratio of ions. 
