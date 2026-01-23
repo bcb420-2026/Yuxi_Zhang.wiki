@@ -27,6 +27,7 @@ Course: BCB420H1 - 2026 Winter
 === [[Bioinfo Basics notes | Bioinfo Basics notes]]===
 
 == WEEK 2 == 
+===[[LEC‐3|LEC-3]]===
 ===[[GEO-exploration|GEO-exploration]]===
 
 
