@@ -26,6 +26,10 @@ Course: BCB420H1 - 2026 Winter
 === [[R basics notes | R basics notes]]===
 === [[Bioinfo Basics notes | Bioinfo Basics notes]]===
 
+== WEEK 2 == 
+===[[GEO-exploration|GEO-exploration]]===
+
+
 {{Vspace}}
 
 ----
