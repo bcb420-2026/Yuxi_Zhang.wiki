@@ -1,1 +1,8 @@
-ff
+== Instructions: == 
+# Pull the bookdown repo into your student repo as a subtree
+# Change into that new directory
+# Open the bookdown with docker
+# Enter your notes in your journal.
+
+
+
