@@ -1,10 +1,25 @@
-== Instructions: == 
+= Objective = 
+# Set up bookdown for the repo https://github.com/bcb420-2026/Exercise_Finding_Expression_data.git 
+# Follow the tutorial from https://bcb420-2026.github.io/Exercise_Finding_Expression_data/index.html 
+
+= Duration = 
+
+;Estimated: 2 hr 
+;Actual: 3 hr
+;Date Start: 2026-01-24
+;Date End: 2026-01-25
+
+
+
+= Procedure = 
+
+== 1. Bookdown Setup Process: == 
 # Pull the bookdown repo into your student repo as a subtree
 # Change into that new directory
 # Open the bookdown with docker
 # Enter your notes in your journal.
 
-=== Step 1 === 
+=== 1.1 Step 1 === 
 
 CD into the repo directory in computer terminal and enter commands
 
@@ -29,7 +44,7 @@ From https://github.com/bcb420-2026/Exercise_Finding_Expression_data
 Added dir 'in_class_exercises/using_geometadb'
 </pre>
 
-=== Step 2 === 
+=== 1.2 Step 2 === 
 1. Log into RStudio instance 
 
 ;Encountered issue: 
@@ -40,9 +55,39 @@ Added dir 'in_class_exercises/using_geometadb'
 
 2. Enter the folder <code> cd in_class_exercises/using_geometadb </code>
 
-3. Set working directory in R console <code> setwd("~/Yuxi_Zhang/in_class_exercises/using_geometadb/")
+3. Set working directory in R console <code> setwd("/home/rstudio/projects/BCB420/Yuxi_Zhang/")
 > getwd()</code>, confirm by <code>getwd()</code>
 
 4. Render the notebook in R console <code>bookdown::render_book(".")</code>
 <pre> Output created: docs/index.html
 [1] "/home/rstudio/Yuxi_Zhang/in_class_exercises/using_geometadb/docs/index.html" </pre> 
+
+== 2. GEOmetadb Tutorial: ==
+* GEOmetadb is a tool for mining expression data 
+
+* GEOmetadb provides a SQLite mirror of GEO metadata that you can query from R. It mirrors GEO as-is (no curation). Download the current SQLite file once and reuse it.
+
+=== 2.1 Setting up GEOmetadb ===
+1. Installing packages: copied over and no packages needed to be installed 
+2. Get the SQLite database
+3. Connect to the database
+4. Explore tables and fields 
+
+=== Exploring Platforms (GPL) ===
+
+
+=== Finding Datasets of Interest ===
+
+=== Exercises: Inspect Specific GEO Series === 
+
+=== Next week / Next steps ===
+= Results = 
+
+= Conclusions = 
+ 
+= Outlook = 
+Rendering the Bookdown and step 3.2 of the tutorial look a long time to complete 
+
+= References = 
+
+
