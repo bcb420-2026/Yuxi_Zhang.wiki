@@ -94,15 +94,15 @@ Metadata associate with downloaded file:
 3. Connect to the database <br> 
 4. Explore tables and fields 
 
-=== Exploring Platforms (GPL) ===
+=== 2.2 Exploring Platforms (GPL) ===
 
 Completed all steps without issues 
 
-=== Finding Datasets of Interest ===
+=== 2.3 Finding Datasets of Interest ===
 
 Completed all steps without issues 
 
-=== Exercises: Inspect Specific GEO Series === 
+=== 2.4 Exercises: Inspect Specific GEO Series === 
 
 To answer these questions: 
 <pre>
