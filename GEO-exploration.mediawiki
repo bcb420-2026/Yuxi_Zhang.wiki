@@ -194,6 +194,15 @@ Completed all tasks with some recurring problems such as having to request for T
 Rendering the Bookdown and step 3.2 of the tutorial look a long time to complete (more than 10 minutes to finish processing) 
 
 = References = 
-https://q.utoronto.ca/courses/415975/assignments/1696825?module_item_id=7538410 <br> 
-https://www.ncbi.nlm.nih.gov/geo/ 
+
+<references /> 
+Bioinformatics Course Material
+
+Isserlin, R. (2026). Exercise: Finding expression data [Lab manual]. Department of Molecular Genetics, University of Toronto. https://bcb420-2026.github.io/Exercise_Finding_Expression_data/index.html
+
+Database & Software
+
+Zhu, Y., Meltzer, P. S., & Davis, S. R. (2008). GEOmetadb: Powerful gene expression omnibus queries and in silico data exploration on SQLite. Bioinformatics, 24(22), 2647–2648. https://doi.org/10.1093/bioinformatics/btn520
+</ref>
+
 
