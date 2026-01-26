@@ -68,26 +68,133 @@ Added dir 'in_class_exercises/using_geometadb'
 * GEOmetadb provides a SQLite mirror of GEO metadata that you can query from R. It mirrors GEO as-is (no curation). Download the current SQLite file once and reuse it.
 
 === 2.1 Setting up GEOmetadb ===
-1. Installing packages: copied over and no packages needed to be installed 
+1. Installing packages: copied over and no packages needed to be installed <br>
 2. Get the SQLite database
-3. Connect to the database
+; Encountered issue:
+<code>Timeout of 600 seconds was reached</code> 
+
+; Solution:
+<code>options(timeout = 1800)</code> to increase timeout <br>
+
+
+<pre>
+> if (!file.exists('GEOmetadb.sqlite')) getSQLiteFile()
+trying URL 'https://gbnci.cancer.gov/geo/GEOmetadb.sqlite.gz'
+Content type 'application/x-gzip' length 1099578351 bytes (1048.6 MB)
+==================================================
+downloaded 1048.6 MB
+
+Unzipping...
+Metadata associate with downloaded file:
+                name               value
+1     schema version                 1.0
+2 creation timestamp 2024-03-06 03:05:59
+[1] "/home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/using_geometadb/GEOmetadb.sqlite"
+</pre>
+
+3. Connect to the database <br> 
 4. Explore tables and fields 
 
 === Exploring Platforms (GPL) ===
 
+Completed all steps without issues 
 
 === Finding Datasets of Interest ===
 
+Completed all steps without issues 
+
 === Exercises: Inspect Specific GEO Series === 
 
-=== Next week / Next steps ===
-= Results = 
+To answer these questions: 
+<pre>
+target_gse <- "GSE201427" # Change this for each ID
+res <- dbGetQuery(con, paste0("
+  SELECT gse.gse, gse.title, gse.summary, gpl.technology, gpl.organism, gse.type
+  FROM gse 
+  JOIN gse_gpl ON gse.gse = gse_gpl.gse
+  JOIN gpl ON gse_gpl.gpl = gpl.gpl
+  WHERE gse.gse = '", target_gse, "'"))
+
+# Query to get sample counts and labels
+samples <- dbGetQuery(con, paste0("SELECT title, description, source_name_ch1 FROM gsm WHERE series_id LIKE '%", target_gse, "%'"))
+</pre> 
+
+==== 1. What type of data is it? Describe it. (platform technology; e.g., high-throughput sequencing, array) ====
+
+;GSE201427
+High-throughput sequencing
+
+;GSE166530
+High-throughput sequencing (RNA-seq)
+
+;GSE162183 
+Single-cell RNA-seq (scRNA-seq)
+
+;GSE186458 
+High-throughput sequencing. Specifically, Whole Genome Bisulfite Sequencing (WGBS) and RNA-seq
+
+==== 2. What disease or model is it using? (infer from series title/summary/platform organism) ====
+
+
+;GSE201427
+Pancreatic Ductal Adenocarcinoma (PDAC)
+
+;GSE166530
+SARS-CoV-2
+
+;GSE162183 
+Psoriasis
+
+;GSE186458 
+Human Tissue Atlas / Healthy Reference Model. It focuses on "CNVS-NORM" (Normal) samples across a vast array of organs (Heart, Liver, Kidney, Brain, etc.) and cfDNA (cell-free DNA)
+
+==== 3. How many samples are there? What type of data is associated with the record? ====
+
+
+;GSE201427
+There are 8 samples. Transcriptomic RNA-seq data from cell lines
+
+;GSE166530
+41 samples total
+
+;GSE162183 
+6 samples total
+
+;GSE186458 
+253 samples total
+
+==== 4. How many control and how many disease? ==== 
+
+;GSE201427
+Controls: 2 samples (siCtrl_Nx - Normal Oxygen/Normoxia control)
+
+Treated/Disease Model: 6 samples.
+* 3 are siCtrl_Hx (Hypoxia/Low Oxygen treatment)
+* 3 are siSF3B1_Hx (SF3B1 knockdown under Hypoxia)
+
+;GSE166530
+
+* Control: 5 samples (labeled "COVID-19 Negative")
+* Disease: 36 samples (labeled "COVID-19 Positive")
+
+;GSE162183 
+* Control: 3 samples (skin control1, control2, control3)
+* Disease: 3 samples (psoriasis1, psoriasis2, psoriasis3)
+
+;GSE186458 
+* Control: All 253 samples are technically controls/normals
+* Disease: 0. This study is designed to map what "normal" looks like across different tissues so that other researchers can compare their disease samples to it
+
+==== 5. Can you find out any information about the GEO dataset - GSE264108. Why or Why not? ====
+No, I cannot find any information for GSE264108 in this database. The "Why": As shown by the dbGetQuery result, the table is empty for this ID. This is because GEOmetadb.sqlite is a snapshot of GEO. GSE264108 was submitted in 2024, but the database file provided for the course was likely built in 2022 or 2023. Therefore, the record simply hasn't been "born" yet in this version of the file.
 
 = Conclusions = 
- 
+Completed all tasks with some recurring problems such as having to request for TimeOut time and having to set working directory again 
+
 = Outlook = 
-Rendering the Bookdown and step 3.2 of the tutorial look a long time to complete 
+Rendering the Bookdown and step 3.2 of the tutorial look a long time to complete (more than 10 minutes to finish processing) 
 
 = References = 
-
+https://q.utoronto.ca/courses/415975/assignments/1696825?module_item_id=7538410 <br> 
+https://www.ncbi.nlm.nih.gov/geo/ 
 
