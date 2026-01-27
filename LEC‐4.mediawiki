@@ -1,1 +1,8 @@
-===[[LEC‐3|LEC-3]]===
+===Preparation===
+
+Created subtree on image 
+Rendered repo https://github.com/bcb420-2026/Exercise_identifier_mapping?tab=readme-ov-file 
+<pre>
+> setwd("~/projects/in_class_exercises/id_mapping")
+> bookdown::render_book(".")
+</pre? 
