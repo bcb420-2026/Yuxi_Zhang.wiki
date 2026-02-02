@@ -1,1 +1,47 @@
-vv
+We want expression datasets -
+
+*with good coverage;
+*not much older than ten years (quality!);
+*with sufficient numbers of replicates;
+*collected under interesting conditions;
+*Contains at least 2 classes, or conditions to enable differential expression calculation
+*mapped to unique human gene identifiers.
+
+== Search procedure == 
+
+In search box:
+1. Filter by Homo sapiens and GSE*
+<pre>
+(GSE) AND "Homo sapiens"[porgn:__txid9606] 
+</pre> 
+
+2. Filtered by 2016 to 2026 
+<pre>
+GSE[All Fields] AND "Homo sapiens"[porgn] AND ("2016/01/01"[PDAT] : "2026/12/31"[PDAT])
+</pre> 
+
+3. Filter study type by Expression profiling by high throughput sequencing 
+
+4. Added "nutrition" field for personal interest 
+
+Final decision: 
+Series GSE255720 
+
+== Dataset criteria evaluation == 
+;Human Cells/Tissue
+:Colon biopsies from IBD and non-IBD donors.
+
+;Interesting Condition 
+:Human IBD pathogenesis and dietary-microbial interactions.
+
+;Good Coverage 
+:Full transcriptome bulk and scRNA-seq.
+
+;Recent (<10 years)
+:Published May 2024.
+;Sufficient Replicates
+:n=5 per group for bulk RNA-seq.
+;Two or more Classes
+:BD vs. Non-IBD.
+;Unique Identifiers
+:Aligned to GRCg38 using RefSeq annotations.
