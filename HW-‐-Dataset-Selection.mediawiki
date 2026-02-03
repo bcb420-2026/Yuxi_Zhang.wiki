@@ -1,4 +1,5 @@
-We want expression datasets -
+== Objective == 
+We want expression datasets
 
 *with good coverage;
 *not much older than ten years (quality!);
@@ -6,6 +7,12 @@ We want expression datasets -
 *collected under interesting conditions;
 *Contains at least 2 classes, or conditions to enable differential expression calculation
 *mapped to unique human gene identifiers.
+
+== Duration == 
+* Estimated: 1hr 
+* Actual: 1hr 
+* Date start: 02-02-2026
+* Date end: 02-02-2026 
 
 == Search procedure == 
 
@@ -45,3 +52,10 @@ Series GSE255720
 :BD vs. Non-IBD.
 ;Unique Identifiers
 :Aligned to GRCg38 using RefSeq annotations.
+
+== Conclusions == 
+* Relatively easy to search for data given the right search options 
+* Need to ensure now that data is usable and not preprocessed already 
+
+== References == 
+https://www.ncbi.nlm.nih.gov/geo/
