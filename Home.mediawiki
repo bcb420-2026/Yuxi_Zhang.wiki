@@ -34,6 +34,10 @@ Course: BCB420H1 - 2026 Winter
 ===[[LEC‐4|LEC-4]]===
 === [[HW ‐ Dataset Selection|HW ‐ Dataset Selection]] ===
 
+== WEEK 5 == 
+===[[LEC‐5|LEC-5]]===
+=== [[Assignment #1 ‐ Data set selection, clean and scoring| Assignment #1 ‐ Data set selection, clean and scoring]] ===
+
 {{Vspace}}
 
 ----
