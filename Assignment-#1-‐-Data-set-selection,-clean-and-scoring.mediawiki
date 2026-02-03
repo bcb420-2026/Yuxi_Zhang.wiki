@@ -3,3 +3,17 @@
 * Apply Normalization
 * Differential Gene Expression
 * Interpret, and document
+
+== Procedure == 
+1. Created a new R notebook in the BCB420 RStudio Docker Image 
+2. Download the data 
+<pre>
+
+</pre> 
+
+3. Initial data summary inspection 
+<pre>
+
+</pre> 
+
+4. 
