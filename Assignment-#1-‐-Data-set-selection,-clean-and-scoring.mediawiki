@@ -1,1 +1,5 @@
-gg
+== Obejctive == 
+* Clean the data and map to HUGO symbols 
+* Apply Normalization
+* Differential Gene Expression
+* Interpret, and document
