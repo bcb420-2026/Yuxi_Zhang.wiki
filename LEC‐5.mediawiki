@@ -1,1 +1,55 @@
 = Data exploration, normalization and Identifier mapping = 
+
+== 1. Intro == 
+=== 1.1 Different types of variation ===
+; 1.1.1 Technical variation 
+* caused by instrumental and experimental causes
+* samples ran on diff days by diff people
+* want to control for these factors 
+* what we want to correct for 
+
+; 1.1.2 Biological variation 
+* came from diff sample of condition
+* what we're interested in 
+
+=== 1.2 Normalisation by library size ===
+* diff samples have diff read depths 
+* Normalisation methods include: 
+: Total count normalisation
+: RPKM, FPKM 
+: Based on distribution: 1. normal 2. bimodal 3. poisson 4. power log 5. Z-score 6. Quantile 
+
+== 2. RNASeq specialised normalisation == 
+
+=== 2.1 Trimmed Mean of M-values (TTM) ===
+* specialised normalisation technique for RNASeq 
+* finds the "middle majority" of genes and assumes they reflect true scaling 
+
+=== 2.2 Relative Log Expression ===
+* Implemented by DESeq package
+* Typical median expression of gene, scales each sample so its genes centre around that median 
+
+== 3. Summary == 
+* Normalisation has inherent assumptions you need to make sure your data fits 
+* Should't drastically change your data but should help to control for technical variation 
+
+= Differential Expression Analysis = 
+
+== 1. Overview ==
+; Data type: -> Differential Expression Analysis 
+* Raw counts RSEM -> EdgeR (Norm using TTM) and DESeq2 (Norm using RLE)
+* TPM RPKM/FPKM -> Limma (voom) 
+
+== 2. Score data using packages: ==
+* Limma 
+* edgeR
+* DeSeq2 
+Can use these packages to create a plot via plotMDS
+
+
+== 3. Correction == 
+
+== 4. Heatmaps == 
+* pheatmap 
+* ComplexHeatmap
+* Heatmap 
