@@ -7,101 +7,83 @@
 == Introduction == 
 The dataset GSE255243 explores how dietary fiber (inulin) influences inflammatory responses in the colon, specifically looking at innate lymphoid cells (ILC2s) and eosinophil accumulation. This study is critical for understanding the "precision nutrition" approach to treating Inflammatory Bowel Disease (IBD).
 
-== Procedure == 
+== Preperation  == 
 1. Created a new R notebook in the BCB420 RStudio Docker Image 
-2. Download the data 
 
+== Assignment Procedure == 
+
+===STEP 0 & 1:=== 
+
+;Environment Setup & Data Acquisition 
+
+Rationale:
+* The first blocks ensure the computational environment is reproducible. 
+* By using requireNamespace, the script automatically manages dependencies like org.Hs.eg.db and pheatmap without failing in a fresh Docker container. 
+
+Results: 
 <pre>
-[1] "extracted"         "GSE255243_RAW.tar"
+[1] "GSM8067244_CID005463_barcodes.tsv.gz" "GSM8067244_CID005463_features.tsv.gz"
+[3] "GSM8067244_CID005463_matrix.mtx.gz"   "GSM8067245_CID005465_barcodes.tsv.gz"
+[5] "GSM8067245_CID005465_features.tsv.gz" "GSM8067245_CID005465_matrix.mtx.gz"  
 </pre> 
-* This step took a while as I had to do some testing and trialing on how the data is stored exactly 
-* Turns out that there is a "GSE255243_RAW.tar" file to extract 
-* Then proceeded to extract files into an "extracted" directory, which resulted in 6 files 
-# "GSM8067244_CID005463_barcodes.tsv.gz" 
-# "GSM8067244_CID005463_features.tsv.gz"
-# "GSM8067244_CID005463_matrix.mtx.gz"   
-# "GSM8067245_CID005465_barcodes.tsv.gz"
-# "GSM8067245_CID005465_features.tsv.gz" 
-# "GSM8067245_CID005465_matrix.mtx.gz"  
-Sample types: 
-* GSM8067244 along with CID005463 represents Colon NonIBD
-* GSM8067245 along with CID005465 represents Colon IBD  
 
-* matrix.mtx (The Counts): This is a Market Exchange Format file. It is a "sparse matrix" that stores the actual numbers (the number of times a specific gene was found in a specific cell). It only stores non-zero values to save space, because in single-cell data, about 90% of the matrix is usually zeros. 
-* barcodes.tsv (The Cells): This contains the "names" of the columns in your matrix. Each barcode (e.g., AAACCCAAGTCTCTGA) represents a single droplet/cell.
-* features.tsv (The Genes): This contains the "names" of the rows in your matrix. It usually has two columns: the Ensembl ID (like ENSG00000121410) and the HUGO Gene Symbol (like A1BG).
-REFERENCE https://kb.10xgenomics.com/s/article/115000794686-How-is-the-MEX-format-used-for-the-gene-barcode-matrices
+===STEP 2:=== 
+;Pseudobulk Assembly & Initial Assessment
+
+Rationale:
+*Since the source data is single-cell RNA-seq (scRNA-seq), it must be "pseudobulked" (summing counts across all cells per sample) to allow for standard differential expression analysis. 
+*This block converts the sparse .mtx matrices into a usable raw_counts dataframe.
+
+Plot Analysis: Pre-Normalization Distribution
+* The Plot: A boxplot of Log2-transformed raw counts.
+* Reasoning: This is the baseline QC. It shows the raw distribution of counts per sample before any correction.
+* Observation: While the medians are similar, the y-axis extends up to 20. This represents a massive dynamic range typical of raw sequencing data, where a few highly expressed genes dominate the library.
 
 
-3. Initial data summary inspection 
+===STEP 3 & 4:=== 
+;Gene Mapping & Conflict Resolution
 
+Rationale: Raw data uses Ensembl IDs, which are not easily interpretable. The assignment requires mapping these to unique HUGO symbols.
 
-<pre>
+* Unmapped Rows: Outdated or non-protein-coding IDs that didn't match the database were filtered out using filter(!is.na(SYMBOL)).
+* One-to-Many: If one Ensembl ID mapped to multiple symbols, slice(1) was used to keep the primary identifier.
+* Many-to-One: If multiple Ensembl IDs (like splice variants) mapped to the same HUGO symbol, summarise(..., max) was used. This ensures the final row names are unique HUGO symbols without artificially inflating counts by summing potentially redundant probes.
 
-</pre> 
-* Pseudobulk Method: Since the raw data is provided as single-cell matrices, I used rowSums to aggregate all cells within a sample into a single expression column. This creates a "pseudobulk" matrix suitable for standard differential expression analysis.
+===STEP 5:=== 
+; edgeR Normalization (TMM)
+Rationale:
+* Transitioned from simple CPM to TMM (Trimmed Mean of M-values).
+* Why TMM? Unlike CPM, which only scales by library size, TMM accounts for "composition bias." If a few genes are extremely upregulated in the IBD sample, they "soak up" reads, making other genes look downregulated; TMM corrects for this.
 
-* Quality Assessment: Initial statistics were computed to check total reads and the number of genes detected per sample.
+Plot Analysis: Post-Normalization Distribution
+* The Plot: Boxplot of TMM-normalized log2 CPM.
+* Observation: Notice the y-axis now caps around 15. The distributions are much tighter and the medians are perfectly aligned. This indicates the data is now statistically comparable for differential expression.
 
-* Visualization: A boxplot of log2-transformed counts was used to visualize the raw data distribution before normalization
+<img width="1259" height="778" alt="image" src="https://github.com/user-attachments/assets/6a73adf0-6cd1-4f4e-a6e0-b2e267157000" />
 
-4. 
+===STEP 6:=== 
+;Sample Correlation
+Rationale:
+* Because there's $n=1$ per condition, a standard MDS plot (which requires at least 3 samples) cannot be generated.
 
-== Pre-normalization box plot ==
-*Data Characteristics: The initial counts show a typical high dynamic range common in sequencing data, with many genes having low expression and a few "outlier" genes showing extremely high expression (up to $2^{20}$ counts).
-*Sample Comparison: Both samples (GSM8067244 and GSM8067245) appear relatively balanced in their raw median expression levels, indicating that the original single-cell sequencing depth was comparable before aggregation into pseudobulk.
-*Data Spread: The interquartile range (the "box") is similar for both conditions, suggesting no major technical failure in one sample over the other.
+Plot Analysis: Sample-to-Sample Expression Correlation
+* The Plot: A scatter plot comparing the log2 CPM of the Control vs. IBD samples.
+* Reasoning: The red dashed line represents $y=x$ (no change). Most genes fall along this line, indicating high-quality data. Points far from this line are the genes actively responding to the IBD condition.
 
-<img width="1410" height="871" alt="image" src="https://github.com/user-attachments/assets/873505f4-c696-4a40-86b7-bce037a420b6" />
+===STEP 7 & 8:=== 
+;Differential Expression & Statistical Rigour
+Rationale:
+* To handle the lack of biological replicates, a Biological Coefficient of Variation (BCV) of 0.4 was assumed—a standard "conservative" estimate for human data. This allows the exactTest to calculate p-values.
 
-Interpretation and Documentation {https://www.google.com/search?q=%23interpretation}
-1. Why is this dataset of interest?
-This dataset provides a rare look at human colon biopsies in the context of dietary fiber and ILC2 responses, offering insights into how diet can be used to manage chronic intestinal inflammation.
+Plot Analysis: Volcano PlotThe Plot: 
+* $Log2FC$ (effect size) vs. $-log10(PValue)$ (statistical significance).
+* Reasoning: This plot shows the "landscape" of the disease.Observation: Teal dots represent "Significant" genes (those passing both a fold-change threshold of 1 and an FDR threshold). The symmetry suggests both significant upregulation and downregulation in the IBD sample.
 
-2. What are the control and test conditions?
+===STEP 9:=== 
+;Top Hits Visualization
+Rationale:
+* The final requirement is to visualize the "top hits" to see if condition-specific patterns emerge.
 
-Control: Colon biopsy from a healthy (Non-IBD) subject (Sample: GSM8067244_CID005463).
-+2
-
-
-Test: Colon biopsy from a patient with pan-colitic IBD (Sample: GSM8067245_CID005465).
-+1
-
-3. How many samples in each condition?
-There is one sample per condition in this specific subset of the dataset processed.
-+1
-
-4. Were there expression values that were not unique?
-Yes, multiple Ensembl IDs often mapped to a single HUGO symbol (Many-to-One). These were handled by taking the maximum expression value for that symbol to represent the gene.
-+1
-
-5. Were there expression values that could not be mapped?
-Yes, unmapped Ensembl IDs were identified during the join with org.Hs.eg.db. These rows were discarded as they likely represented deprecated identifiers or non-coding regions not recognized by the HUGO database.
-+1
-
-6. Were there any outliers?
-While standard single-cell pipelines remove low-quality cells (high mitochondrial content), this pseudobulk analysis retained the aggregate signal. No samples were removed as outliers in this workflow to maintain the comparison between the single Control and single Test sample.
-+1
-
-7. How did you handle replicates?
-Because this study utilized a single-cell approach on individual biopsies, the "replicates" are effectively the thousands of cells within each sample. For this bulk-style analysis, these were summed into a single representative value per gene per patient.
-+2
-
-8. What is the final coverage?
-The final coverage is the number of unique HUGO symbols remaining after mapping and filtering (visible via nrow(clean_counts)).
-
-References {https://www.google.com/search?q=%23references}
-
-GEOquery: Davis, S. and Meltzer, P. S. (2007). 
-
-tidyverse: Wickham et al. (2019). 
-+1
-
-Matrix: Bates et al. (2023). 
-+1
-
-
-org.Hs.eg.db: Marc Carlson (2023). 
-
-
-pheatmap: Raivo Kolde (2019).
+Plot Analysis: Heatmap of Top 20 GenesThe Plot: 
+* A row-scaled heatmap of the 20 most significant genes.Reasoning: Row-scaling (Z-score) highlights the relative difference between samples.
+* Observation: There is a clear "binary" switch between GSM8067244 (Healthy) and GSM8067245 (IBD). Genes like IL1B (Interleukin 1 Beta) and CXCL9 are visible, which are classic inflammatory markers of IBD, validating the biological accuracy of the pipeline.
