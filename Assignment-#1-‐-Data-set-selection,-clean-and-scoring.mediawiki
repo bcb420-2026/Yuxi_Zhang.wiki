@@ -18,7 +18,7 @@ The dataset GSE255243 explores how dietary fiber (inulin) influences inflammator
 # Created this journal page
 # Read through assignment criteria and installed necessary packages 
 
-= Assignment Procedure = 
+= Assignment Procedure Notes = 
 
 ==STEP 0 & 1:== 
 
@@ -46,6 +46,7 @@ Plot Analysis: Pre-Normalization Distribution
 * The Plot: A boxplot of Log2-transformed raw counts.
 * Reasoning: This is the baseline QC. It shows the raw distribution of counts per sample before any correction.
 * Observation: While the medians are similar, the y-axis extends up to 20. This represents a massive dynamic range typical of raw sequencing data, where a few highly expressed genes dominate the library.
+<img width="1259" height="778" alt="image" src="https://github.com/user-attachments/assets/f772c0ff-2156-4831-b200-31ef86617a16" />
 
 
 ==STEP 3 & 4:== 
@@ -79,8 +80,7 @@ Rationale:
 Plot Analysis: Post-Normalization Distribution
 * The Plot: Boxplot of TMM-normalized log2 CPM.
 * Observation: Notice the y-axis now caps around 15. The distributions are much tighter and the medians are perfectly aligned. This indicates the data is now statistically comparable for differential expression.
-
-<img width="1259" height="778" alt="image" src="https://github.com/user-attachments/assets/6a73adf0-6cd1-4f4e-a6e0-b2e267157000" />
+<img width="1259" height="778" alt="image" src="https://github.com/user-attachments/assets/389a595a-171b-4b5c-9ed2-8148f2340de6" />
 
 === Insight: The Misinterpretation of "Pre" vs. "Post" Normalization Plots ===
 * Initial Assumption: During the initial quality control step, there was confusion regarding the visual characteristics of normalized data. It was assumed that normalization would make samples look more identical in their boxplot distributions.
@@ -95,6 +95,7 @@ Rationale:
 Plot Analysis: Sample-to-Sample Expression Correlation
 * The Plot: A scatter plot comparing the log2 CPM of the Control vs. IBD samples.
 * Reasoning: The red dashed line represents $y=x$ (no change). Most genes fall along this line, indicating high-quality data. Points far from this line are the genes actively responding to the IBD condition.
+<img width="1259" height="778" alt="image" src="https://github.com/user-attachments/assets/c235f5ba-a27d-48a0-b135-c7bd89cfaa7e" />
 
 === Insight: Resolving the MDS Plot Failure=== 
 * The Mistake: Running plotMDS() on only two samples resulted in an error: "Only 2 columns of data: need at least 3".
@@ -109,10 +110,12 @@ Rationale:
 * The Obstacle: The most significant hurdle was having only two samples total (one Control, one IBD). Standard tools like DESeq2 or edgeR typically fail to calculate p-values without replicates because they cannot estimate variance.
 * The Error: Initially, only a manual Log2 Fold Change was calculated. However, the assignment required p-values and multiple hypothesis correction.
 * The Solution: Following the "edgeR 1-2-3" workflow for studies without replicates, a fixed Biological Coefficient of Variation (BCV) of 0.4 was manually assigned. This allowed for the calculation of an Exact Test and FDR-adjusted p-values, fulfilling the rubric's requirement for statistical rigor even within a restricted experimental design.
+<img width="672" height="185" alt="Screenshot 2026-02-06 at 3 37 22 PM" src="https://github.com/user-attachments/assets/53f4a415-2854-497f-8983-d061a1eee257" />
 
 Plot Analysis: Volcano PlotThe Plot: 
 * $Log2FC$ (effect size) vs. $-log10(PValue)$ (statistical significance).
 * Reasoning: This plot shows the "landscape" of the disease.Observation: Teal dots represent "Significant" genes (those passing both a fold-change threshold of 1 and an FDR threshold). The symmetry suggests both significant upregulation and downregulation in the IBD sample.
+<img width="1259" height="778" alt="image" src="https://github.com/user-attachments/assets/3b748f50-b0a3-48a4-9d91-254e3f768f47" />
 
 ==STEP 9:== 
 ;Top Hits Visualization
@@ -124,6 +127,7 @@ Plot Analysis: Heatmap of Top 20 GenesThe Plot:
 * Observation: There is a clear "binary" switch between GSM8067244 (Healthy) and GSM8067245 (IBD). Genes like IL1B (Interleukin 1 Beta) and CXCL9 are visible, which are classic inflammatory markers of IBD, validating the biological accuracy of the pipeline.
 
 
+<img width="1259" height="778" alt="image" src="https://github.com/user-attachments/assets/00e19334-2d53-42ac-bf58-ec22f8033b4a" />
 
 
 
