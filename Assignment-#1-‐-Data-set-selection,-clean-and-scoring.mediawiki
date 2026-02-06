@@ -132,5 +132,11 @@ Plot Analysis: Heatmap of Top 20 GenesThe Plot:
 
 
 
+= Rmd Report Notes =
 
+# Figure caption should include: declarative title, methods, statistical information 
+# Code: include comments, do not copy anything from lectures, hide necessary code 
+# Put all question answers together at the end of the assignment 
+# Add link to journal entry 
+# Journals should show evidence of ongoing use 
 
