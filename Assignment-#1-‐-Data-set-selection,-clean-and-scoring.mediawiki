@@ -1,16 +1,24 @@
-== Obejctive == 
+= Obejctive =
 * Clean the data and map to HUGO symbols 
 * Apply Normalization
 * Differential Gene Expression
 * Interpret, and document
 
-== Introduction == 
+= Duration =
+Expected: 15 hr <br>
+Actual: 20 hr <br>
+Date started: 02-03-2026 <br>
+Date ended: 02-0x-2026
+
+= Introduction =
 The dataset GSE255243 explores how dietary fiber (inulin) influences inflammatory responses in the colon, specifically looking at innate lymphoid cells (ILC2s) and eosinophil accumulation. This study is critical for understanding the "precision nutrition" approach to treating Inflammatory Bowel Disease (IBD).
 
-== Preperation  == 
-1. Created a new R notebook in the BCB420 RStudio Docker Image 
+= Preparation  =
+# Created a new R notebook in the BCB420 RStudio Docker Image 
+# Created this journal page
+# Read through assignment criteria and installed necessary packages 
 
-== Assignment Procedure == 
+= Assignment Procedure = 
 
 ===STEP 0 & 1:=== 
 
@@ -87,3 +95,31 @@ Rationale:
 Plot Analysis: Heatmap of Top 20 GenesThe Plot: 
 * A row-scaled heatmap of the 20 most significant genes.Reasoning: Row-scaling (Z-score) highlights the relative difference between samples.
 * Observation: There is a clear "binary" switch between GSM8067244 (Healthy) and GSM8067245 (IBD). Genes like IL1B (Interleukin 1 Beta) and CXCL9 are visible, which are classic inflammatory markers of IBD, validating the biological accuracy of the pipeline.
+
+= Insights =
+=== 1. The Misinterpretation of "Pre" vs. "Post" Normalization Plots ===
+* Initial Assumption: During the initial quality control step, there was confusion regarding the visual characteristics of normalized data. It was assumed that normalization would make samples look more identical in their boxplot distributions.
+* The Mistake: Upon reviewing the generated plots, the "Post-Normalization" boxes actually appeared more different than the "Pre-Normalization" ones. This led to a temporary concern that the plots were swapped or the code was incorrect.
+* The Correction: Further analysis of the colSums() revealed that the raw Healthy sample had 26.7M reads while the IBD sample had only 20.0M. The "similar" appearance in the raw plots was actually a technical artifact where higher sequencing depth was masking biological differences. By equalizing both samples to exactly 1,000,000 counts (CPM/TMM), the true biological variance was finally exposed, making the samples look "more different" for valid scientific reasons.
+
+===2. Mapping Logic and Identifier Conflicts===
+* Previous Thought Process: There was an initial assumption that mapping Ensembl IDs to HUGO symbols was a straightforward 1-to-1 conversion.
+* The Problem: The dataset presented several logical conflicts required by the assignment: unmapped rows, one-to-many mappings, and many-to-one mappings.
+* The Fix: A robust multi-step filtering and aggregation strategy was implemented:
+* Unmapped: Dropped via !is.na(SYMBOL).
+* One-to-Many: Resolved by selecting the first available symbol per ID using slice(1).
+* Many-to-One: Resolved by grouping by the HUGO Symbol and keeping the maximum expression value (max) across all associated Ensembl IDs. This prevented the artificial inflation of counts that would have occurred by summing potentially redundant splice variants.
+
+===3. Scaling from CPM to TMM Normalization===
+* Initial Assumption: Simple Counts Per Million (CPM) was the first method chosen because it is intuitive for library size scaling.
+* The Improvement: After reviewing Bioconductor workflows (edgeR/limma), it was realized that CPM is insufficient for differential expression because it does not account for composition bias.
+* The Change: The workflow was upgraded to TMM (Trimmed Mean of M-values) via the calcNormFactors function in edgeR. This ensured that if a few genes were massively upregulated in the IBD biopsy, they wouldn't mathematically force other genes to appear downregulated.
+
+===4. Addressing the "N=1" Statistical Limitation===
+* The Obstacle: The most significant hurdle was having only two samples total (one Control, one IBD). Standard tools like DESeq2 or edgeR typically fail to calculate p-values without replicates because they cannot estimate variance.
+* The Error: Initially, only a manual Log2 Fold Change was calculated. However, the assignment required p-values and multiple hypothesis correction.
+* The Solution: Following the "edgeR 1-2-3" workflow for studies without replicates, a fixed Biological Coefficient of Variation (BCV) of 0.4 was manually assigned. This allowed for the calculation of an Exact Test and FDR-adjusted p-values, fulfilling the rubric's requirement for statistical rigor even within a restricted experimental design.
+
+=== 5. Resolving the MDS Plot Failure=== 
+* The Mistake: Running plotMDS() on only two samples resulted in an error: "Only 2 columns of data: need at least 3".
+* The Fix: A Sample-to-Sample Expression Correlation scatter plot was created as a fallback. This visually demonstrated the relationship between the two conditions and highlighted the genes falling outside the red dashed line (the differentially expressed genes).
