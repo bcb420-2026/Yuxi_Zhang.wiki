@@ -35,6 +35,11 @@ Results:
 [5] "GSM8067245_CID005465_features.tsv.gz" "GSM8067245_CID005465_matrix.mtx.gz"  
 </pre> 
 
+===Insight: Switching from GSE255720 to GSE255243 ===
+* The Problem: Results of <code> list.files("GSE255720", recursive = TRUE) </code> on my original dataset yielded <code> [1] "GSE255720_submission_normalized_counts.xlsx" </code> This means raw gene-level counts are NOT deposited as a single bulk matrix. 
+* The Fix: Used scRNA seq data from the same paper instead. 
+
+
 ==STEP 2:== 
 ;Pseudobulk Assembly & Initial Assessment
 
