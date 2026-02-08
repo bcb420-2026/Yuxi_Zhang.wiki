@@ -145,3 +145,14 @@ Plot Analysis: Heatmap of Top 20 GenesThe Plot:
 # Add link to journal entry 
 # Journals should show evidence of ongoing use 
 
+* Changed output to html document with the following formatting options to collapse code blocks: 
+<pre>
+output: 
+  html_document:
+    toc: true
+    code_folding: hide
+    self_contained: true
+</pre> 
+
+* To hide output chuncks: <code> {r setup, include=FALSE} </code> 
+* To add figure captions: {r, fig.cap="..."} 
