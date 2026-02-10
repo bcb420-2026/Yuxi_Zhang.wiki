@@ -181,3 +181,7 @@ Potential next steps: <br>
 
 * To hide output chuncks: <code> {r setup, include=FALSE} </code> 
 * To add figure captions: {r, fig.cap="..."} 
+
+===Insight=== 
+Spent hours figuring out why Bibltex in text citations weren't working
+Solution: 
