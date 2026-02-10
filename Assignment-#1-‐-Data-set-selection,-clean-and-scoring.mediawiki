@@ -131,6 +131,7 @@ Plot Analysis: Volcano Plot:
 * The Visualization: The plot illustrates the relationship between the magnitude of change ($logFC$) and statistical significance ($-log10\ P-Value$).
 * The "Lone Survivor": Only one gene, PNMA8C (represented by a single red dot), successfully crossed the significance threshold.
 * Significance vs. Magnitude: The plot revealed many grey dots on the far left and right with massive fold changes that remained non-significant due to high variance across replicates.
+<img width="1344" height="960" alt="image" src="https://github.com/user-attachments/assets/cdf0131f-4f7a-438d-bff8-f627edf0ee8a" />
 
 ==STEP 9:== 
 ;Top Hits Visualization
@@ -141,6 +142,7 @@ Heatmap Analysis:
 * Clustering by Condition: The heatmap successfully clustered GvHD and Control samples together based on the expression of the top 10 genes, ignoring the technical gaps between experiments.
 * Biological Consistency: Clear "red" blocks (up-regulated) and "blue" blocks (down-regulated) emerged for the GvHD group relative to the Control group.
 * Immune Relevance: Beyond the significant PNMA8C, the top 10 list included T-cell markers ($TRAJ40$, $TRAJ49$) and chemokines ($CXCL14$), providing biological validation for the GvHD disease state.
+<img width="1344" height="960" alt="image" src="https://github.com/user-attachments/assets/d6c7f8bf-dd08-42e5-a652-aaa24630ba70" />
 
 ===Results===
 The result—finding only one significantly differentially expressed gene ($PNMA8C$)
