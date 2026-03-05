@@ -41,6 +41,14 @@ Course: BCB420H1 - 2026 Winter
 == WEEK 6 == 
 Assignment 1 due 
 
+== WEEK 7 ==
+Reading week 
+
+== WEEK 8 == 
+=== [[HW ‐ GSEA|HW ‐ GSEA]] ===
+
+== WEEK 9 == 
+=== [[HW ‐ Cytoscape|HW ‐ Cytoscape]] ===
 
 {{Vspace}}
 
