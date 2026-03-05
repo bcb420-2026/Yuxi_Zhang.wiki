@@ -1,0 +1,187 @@
+= Obejctive =
+* Clean the data and map to HUGO symbols 
+* Apply Normalization
+* Differential Gene Expression
+* Interpret, and document
+
+= Duration =
+Expected: 15 hr <br>
+Actual: 20 hr <br>
+Date started: 02-03-2026 <br>
+Date ended: 02-0x-2026
+
+= Introduction =
+The GSE234357 dataset investigates the complex pathophysiology of acute graft-versus-host disease (aGvHD) in individuals following allogeneic hematopoietic stem cell transplantation (aHSCT). By employing a multimodal approach—integrating single-cell RNA sequencing (scRNA-seq) with DNA-barcoded antibodies and in situ multiplexed tissue imaging (ChipCytometry)—the researchers analyzed gastrointestinal (GI) biopsies to map the immune landscape of the gut. The study specifically sought to define the spatiotemporal distribution of T cell infiltrates and integrate this with 16S microbiome data and clinical biomarkers. Key findings from this cohort highlight that high microbiome diversity and short-chain fatty acid-producing bacteria are linked to the sustenance of suppressive regulatory T cells (Tregs), while severe aGvHD is driven by the clonal expansion of CD8 T cells.
+
+https://doi.org/10.1016/j.xcrm.2023.101125
+
+= Preparation  =
+# Created a new R notebook in the BCB420 RStudio Docker Image 
+# Created this journal page
+# Read through assignment criteria and installed necessary packages 
+
+= Assignment Procedure Notes = 
+
+==STEP 0 & 1:== 
+
+;Environment Setup & Data Acquisition 
+
+Rationale:
+* The first blocks ensure the computational environment is reproducible. 
+* By using requireNamespace, the script automatically manages dependencies like org.Hs.eg.db and pheatmap without failing in a fresh Docker container. 
+
+===Insight: GEO file structure===
+* I learned to check "Supplementary Files" before committing. GSE234357 provided clear gene-level matrices, saving me from the "pre-normalized" trap of other datasets.
+
+
+===Insight: Switching from GSE255243 to GSE234357 ===
+* The Problem: Results of <code> list.files("GSE255720", recursive = TRUE) </code> on my original dataset yielded <code> [1] "GSE255720_submission_normalized_counts.xlsx" </code> This means raw gene-level counts are NOT deposited as a single bulk matrix. 
+* The Fix: First - Used scRNA seq data from the same paper instead, but realised sample size was only 1. Finally - I switched datasets entirely. 
+
+
+
+==STEP 2:== 
+;Pseudobulk Assembly & Initial Assessment
+
+Rationale:
+*Since the source data is single-cell RNA-seq (scRNA-seq), it must be "pseudobulked" (summing counts across all cells per sample) to allow for standard differential expression analysis. 
+*This block converts the sparse .mtx matrices into a usable raw_counts dataframe.
+
+Plot Analysis: Pre-Normalization Distribution
+*The Plot: A boxplot of $Log2(Counts + 1)$ for all 9 samples.
+*Observation: The medians were scattered. Samples from Experiment 3 had significantly higher "spread" than Experiments 1 and 2.
+*Internal Thought: Seeing the medians unaligned made me nervous. I kept wondering if I had summed the cells incorrectly, but then I realized: this is exactly why we normalize.
+<img width="1540" height="951" alt="image" src="https://github.com/user-attachments/assets/786be4b9-5193-4efb-b75c-ede86ac433f5" />
+==STEP 3 & 4:== 
+;Gene Mapping & Conflict Resolution
+
+Rationale: Raw data uses Ensembl IDs, which are not easily interpretable. The assignment requires mapping these to unique HUGO symbols.
+
+* Unmapped Rows: Outdated or non-protein-coding IDs that didn't match the database were filtered out using filter(!is.na(SYMBOL)).
+* One-to-Many: If one Ensembl ID mapped to multiple symbols, slice(1) was used to keep the primary identifier.
+* Many-to-One: If multiple Ensembl IDs (like splice variants) mapped to the same HUGO symbol, summarise(..., max) was used. This ensures the final row names are unique HUGO symbols without artificially inflating counts by summing potentially redundant probes.
+
+===Insight: Mapping Logic and Identifier Conflicts===
+* Previous Thought Process: There was an initial assumption that mapping Ensembl IDs to HUGO symbols was a straightforward 1-to-1 conversion.
+* The Problem: The dataset presented several logical conflicts required by the assignment: unmapped rows, one-to-many mappings, and many-to-one mappings.
+* The Fix: A robust multi-step filtering and aggregation strategy was implemented:
+* Unmapped: Dropped via !is.na(SYMBOL).
+* One-to-Many: Resolved by selecting the first available symbol per ID using slice(1).
+* Many-to-One: Resolved by grouping by the HUGO Symbol and keeping the maximum expression value (max) across all associated Ensembl IDs. This prevented the artificial inflation of counts that would have occurred by summing potentially redundant splice variants.
+
+===Results===
+* The select() Conflict: Both tidyverse and AnnotationDbi use the function name select(). This caused a namespace collision that broke the mapping script. I learned to use explicit notation (AnnotationDbi::select()) to maintain code stability.
+* Pseudobulk Aggregation: Since the data started as single-cell 10x Genomics matrices, I had to sum the counts of all cells within each biological pool. This "pseudobulk" approach reduces noise and avoids p-value inflation common in cell-level analysis.
+* The HUGO Mapping Strategy: Mapping Ensembl IDs to HUGO symbols is rarely a 1:1 match.
+* One-to-Many: I used dplyr::slice(1) to pick the first valid symbol for Ensembl IDs with multiple aliases.
+* Many-to-One: For multiple Ensembl IDs mapping to one HUGO symbol, I implemented a Max-Expression rule to preserve the most robust signal.
+* Final Coverage: This process pruned the "junk" non-coding regions and outdated IDs, leaving a highly refined matrix of 24,492 unique genes.
+
+
+==STEP 5:== 
+; edgeR Normalization (TMM)
+Rationale:
+* Transitioned from simple CPM to TMM (Trimmed Mean of M-values).
+* Why TMM? Unlike CPM, which only scales by library size, TMM accounts for "composition bias." If a few genes are extremely upregulated in the IBD sample, they "soak up" reads, making other genes look downregulated; TMM corrects for this.
+
+===Insight: Scaling from CPM to TMM Normalization===
+* Initial Assumption: Simple Counts Per Million (CPM) was the first method chosen because it is intuitive for library size scaling.
+* The Improvement: After reviewing Bioconductor workflows (edgeR/limma), it was realized that CPM is insufficient for differential expression because it does not account for composition bias.
+* The Change: The workflow was upgraded to TMM (Trimmed Mean of M-values) via the calcNormFactors function in edgeR. This ensured that if a few genes were massively upregulated in the IBD biopsy, they wouldn't mathematically force other genes to appear downregulated.
+
+===Results===
+* Raw counts are fundamentally incomparable due to differences in sequencing depth (library size).
+* Library Size Variance: My samples ranged from 9.4 million to 119 million reads. Without normalization, the 119M sample would appear "up-regulated" for every single gene.
+* TMM (Trimmed Mean of M-values): I chose TMM normalization over simple "counts per million" (CPM) because TMM accounts for the composition of the RNA pool. It ensures that a few highly expressed genes don't "swallow" the library and mask the signal of lowly expressed genes.
+* The Median Check: In Figure 1, the medians were unaligned; after applying calcNormFactors(), Figure 2 showed the blue median lines perfectly aligned across all 9 samples.
+* Lesson Learned: Normalization isn't just about making the samples the same size; it's about making them biologically comparable.
+<img width="1540" height="951" alt="image" src="https://github.com/user-attachments/assets/9c3eb9f9-02b6-4f77-9882-4812691048d0" />
+
+=== Insight: The Misinterpretation of "Pre" vs. "Post" Normalization Plots ===
+* Initial Assumption: During the initial quality control step, there was confusion regarding the visual characteristics of normalized data. It was assumed that normalization would make samples look more identical in their boxplot distributions.
+* The Correction: Library Size Variance: Sample GSM7465903 and GSM7465909 sit much lower than GSM7465917. This indicates that GSM7465917 simply had more "reads" or higher sequencing depth, not necessarily higher biological activity. "Asymmetry" saw in the boxplots is partly due to sequencing depth. Shallow samples appear more "bottom-heavy" because many lowly expressed genes simply weren't caught by the sequencer.
+
+==STEP 6:==
+;MDS Diagnostics
+
+Rationale:
+*The Blocked Design: I constructed the formula as $~Batch + Group$. This tells the edgeR model: "Subtract the variance caused by the lab batch, then tell me what is left for the GvHD vs. Control comparison."
+* The QL-Pipeline: I used the Quasi-Likelihood (QL) F-test. This is the most conservative and robust method for small datasets because it estimates gene-specific variability more accurately than a standard likelihood ratio test.
+* Multiple Testing Correction: I used the Benjamini-Hochberg (BH) method to calculate the False Discovery Rate (FDR). This ensures that the one gene I found isn't just a "lucky" random occurrence among 24,000 tests.
+
+===Results===
+* The 81% Variance: Multi-dimensional scaling (MDS) revealed that Dimension 1 (the X-axis) was entirely dominated by the Batch Effect (Experiment 2 vs. Experiment 3).
+* Quantifying Outliers: Using Table 5, I identified GSM7465919 as a potential outlier ($D = 5.254$).
+* The Decision to Retain: I chose to keep all samples. With only 9 samples total, removing one would cripple my statistical power. Instead, I relied on the Blocked Linear Model to handle the variance.Justification: "The variance was biological heterogeneity, not technical failure." 
+* By keeping the sample, the analysis remains honest to the true clinical variance of GvHD.
+
+==STEP 7 & 8:==
+;Differential Expression & Statistical Rigour
+Rationale: 
+Implementing the Blocked GLM: 
+* The primary challenge was the 81% technical variance identified in the MDS plots.
+* I moved from a simple comparison to a Generalized Linear Model (GLM) with a blocked design ($~Batch + Group$) to "neutralize" technical noise and isolate the biological signal.
+* The Quasi-Likelihood (QL) F-test was chosen as the statistical engine because it is specifically designed to handle the uncertainty and high variance inherent in small sample sizes ($n=9$).
+
+Statistical Stringency and Correction:
+* I applied the Benjamini-Hochberg (BH) method to calculate the False Discovery Rate (FDR).This rigorous correction ensures that results are not just "lucky" random occurrences across 24,000 tested genes.
+* Thresholds were set at $FDR < 0.05$ and $|logFC| > 1$, prioritizing biological relevance and statistical reproducibility over a long, noisy list of potentially false positives.
+
+Plot Analysis: Volcano Plot:
+* The Visualization: The plot illustrates the relationship between the magnitude of change ($logFC$) and statistical significance ($-log10\ P-Value$).
+* The "Lone Survivor": Only one gene, PNMA8C (represented by a single red dot), successfully crossed the significance threshold.
+* Significance vs. Magnitude: The plot revealed many grey dots on the far left and right with massive fold changes that remained non-significant due to high variance across replicates.
+<img width="1344" height="960" alt="image" src="https://github.com/user-attachments/assets/cdf0131f-4f7a-438d-bff8-f627edf0ee8a" />
+
+==STEP 9:== 
+;Top Hits Visualization
+Rationale: Validating the Biological Signature:
+* The goal of this step was to visualize the expression patterns of the top 10 genes to confirm that the model successfully "found" a consistent signature despite the batch effects.
+
+Heatmap Analysis:
+* Clustering by Condition: The heatmap successfully clustered GvHD and Control samples together based on the expression of the top 10 genes, ignoring the technical gaps between experiments.
+* Biological Consistency: Clear "red" blocks (up-regulated) and "blue" blocks (down-regulated) emerged for the GvHD group relative to the Control group.
+* Immune Relevance: Beyond the significant PNMA8C, the top 10 list included T-cell markers ($TRAJ40$, $TRAJ49$) and chemokines ($CXCL14$), providing biological validation for the GvHD disease state.
+<img width="1344" height="960" alt="image" src="https://github.com/user-attachments/assets/d6c7f8bf-dd08-42e5-a652-aaa24630ba70" />
+
+===Results===
+The result—finding only one significantly differentially expressed gene ($PNMA8C$)
+* Statistical Stringency: While many genes had high fold changes, their high variance across batches led to high p-values. Only $PNMA8C$ ($FDR = 0.036$, $logFC = 9.49$) was consistent enough to survive.
+* The Biology of $PNMA8C$: Finding an immune-related signaling gene as the top hit validates the GvHD context.
+* Visualizing Success: The Volcano Plot (Figure 5) showed thousands of grey "noise" dots and a single, proud red "signal" dot.
+* Integrity over Volume: It is a common mistake to "loosen" thresholds to find more genes. I chose to maintain $FDR < 0.05$, proving that I value statistical reproducibility over a long, noisy list of potentially false positives.
+
+===Insight: Addressing the one singular significant gene===
+Potential next steps: <br>
+1) Re-evaluate the Filtering (filterByExpr)
+* In edgeR, the filterByExpr function removes genes with very low counts. If this filter is too strict, you might be throwing away genes that are actually changing but are expressed at low levels.
+* The Potential Fix: Manually adjust the min.count or min.total.count.
+* The Trade-off: If you keep more low-count genes, you increase the "Multiple Testing Burden." This means the Benjamini-Hochberg correction has to work harder, which might actually reduce the significance of genes like PNMA8C.2. 
+2) Move from QL F-test to Likelihood Ratio Test (LRT)
+* You used the Quasi-Likelihood (QL) F-test, which is the most rigorous and "honest" test in edgeR. It is designed to be conservative to prevent false positives.
+* The Change: You could try glmLRT() instead of glmQLFTest().
+* Why?: The LRT is slightly more powerful (less conservative) than the QL F-test. It might reveal more genes that are "on the edge" of significance.Warning: Scientists often view the QL F-test as the gold standard for small sample sizes ($N=9$). Moving to LRT might give you more genes, but they are more likely to be false positives.
+
+= Rmd Report Notes =
+
+# Figure caption should include: declarative title, methods, statistical information 
+# Code: include comments, do not copy anything from lectures, hide necessary code 
+# Put all question answers together at the end of the assignment 
+# Add link to journal entry 
+# Journals should show evidence of ongoing use 
+
+* Changed output to html document with the following formatting options to collapse code blocks: 
+<pre>
+\output: 
+  html_document:
+    toc: true
+    code_folding: hide
+    self_contained: true
+</pre> 
+
+* To hide output chuncks: <code> {r setup, include=FALSE} </code> 
+* To add figure captions: {r, fig.cap="..."} 
+
+===Insight=== 
+Spent hours figuring out why Bibltex in text citations weren't working
+Solution: 
