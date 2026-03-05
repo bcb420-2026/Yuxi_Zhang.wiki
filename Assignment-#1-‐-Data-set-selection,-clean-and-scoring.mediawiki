@@ -1,19 +1,22 @@
 = Obejctive =
-* Clean the data and map to HUGO symbols 
-* Apply Normalization
-* Differential Gene Expression
-* Interpret, and document
+* Take the ranked data that was created in Assignment #1 
+* Perform thresholded and non-thresholded pathway analysis
+* Summarize and visualize results using Cytoscape and the Enrichment map pipeline
 
 = Duration =
-Expected: 15 hr <br>
-Actual: 20 hr <br>
-Date started: 02-03-2026 <br>
-Date ended: 02-0x-2026
+Expected: 20 hr <br>
+Actual: ... hr <br>
+Date started: 03-05-2026 <br>
+Date ended: 03-0x-2026
 
 = Introduction =
+
+== Dataset overview == 
 The GSE234357 dataset investigates the complex pathophysiology of acute graft-versus-host disease (aGvHD) in individuals following allogeneic hematopoietic stem cell transplantation (aHSCT). By employing a multimodal approach—integrating single-cell RNA sequencing (scRNA-seq) with DNA-barcoded antibodies and in situ multiplexed tissue imaging (ChipCytometry)—the researchers analyzed gastrointestinal (GI) biopsies to map the immune landscape of the gut. The study specifically sought to define the spatiotemporal distribution of T cell infiltrates and integrate this with 16S microbiome data and clinical biomarkers. Key findings from this cohort highlight that high microbiome diversity and short-chain fatty acid-producing bacteria are linked to the sustenance of suppressive regulatory T cells (Tregs), while severe aGvHD is driven by the clonal expansion of CD8 T cells.
 
 https://doi.org/10.1016/j.xcrm.2023.101125
+
+== Summary of Normalization and Scoring == 
 
 = Preparation  =
 # Created a new R notebook in the BCB420 RStudio Docker Image 
