@@ -18,5 +18,192 @@ and answer the following questions in your journal:
 
 = Procedure = 
 
+== Duration == 
+* Estimated: 1hr 
+* Actual: 1hr 
+* Date start: 03-05-2026
+* Date end: 03-05-2026 
 
+== Preperation == 
+
+1. Followed guide from: Chapter 5 Run GSEA from within R - copied over code blocks to test 
+
+2. Registered for GSEA account and downloaded GSEA v4.4.0 for the command line (all platforms): download GSEA_4.4.0-NoJava.zip
+
+3. Identified path to the gsea jar file: <code> /Users/yuxi/Downloads/GSEA_4.4.0.app </code>
+
+4. Set parameters:
+
+<pre>
+  gsea_jar: /home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/GSEA_4.4.0/gsea-cli.sh
+  working_dir: /home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/GSEA
+  output_dir: /home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/data/processed
+  analysis_name: mesenchymal vs immuno
+  rnk_file: /home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/data/raw/MesenvsImmuno_RNASeq_ranks.rnk
+  run_gsea: true
+  dest_gmt_file: /home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/data/raw/Human_GOBP_AllPathways_noPFOCR_no_GO_iea_March_02_2026_symbol.gmt
+</pre>
+
+5. Successfully ran the GSEA analysis code with some fixes 
+
+Included this before run_gsea:
+
+Bader Lab GMT file contains some redundant pathway names from different sources (like WikiPathways and Reactome) that GSEA's command-line tool finds "illegal" because they aren't unique enough for its indexing
+
+This removes the duplicates before GSEA sees the file
+
+<pre>
+# Read the file into R
+gmt_lines <- readLines(dest_gmt_file)
+
+# Extract just the first column (the Pathway Name)
+pathway_names <- sapply(strsplit(gmt_lines, "\t"), `[`, 1)
+
+# Keep only the first occurrence of each name
+unique_indices <- which(!duplicated(pathway_names))
+cleaned_gmt <- gmt_lines[unique_indices]
+
+# Overwrite the file with the unique version
+writeLines(cleaned_gmt, dest_gmt_file)
+</pre> 
+
+<pre>
+if(run_gsea){
+  command <- paste("sh", gsea_jar,  
+                   "GSEAPreRanked -gmx", dest_gmt_file, 
+                   "-rnk", rnk_file, # Use the parameter directly
+                   "-collapse false -nperm 1000 -scoring_scheme weighted", 
+                   "-rpt_label", analysis_name,
+                   "-plot_top_x 20 -rnd_seed 12345 -set_max 200",  
+                   "-set_min 15 -zip_report false",
+                   "-out", output_dir, 
+                   "> gsea_output.txt", sep=" ")
+  system(command)
+}
+</pre> 
+
+== Insights == 
+1. Need to use file paths with Docker image's pov
+Initially I used these paths
+<pre>
+  gsea_jar: Users/yuxi/Downloads/GSEA_4.4.0/gsea-cli.sh
+  working_dir: Users/yuxi/BCB420/Yuxi_Zhang/in_class_exercises/GSEA
+  output_dir: Users/yuxi/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/data/processed
+  analysis_name: mesenchymal vs immuno
+  rnk_file: Users/yuxi/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/data/raw/MesenvsImmuno_RNASeq_ranks.rnk
+  run_gsea: true
+  dest_gmt_file: Users/yuxi/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/data/raw/Human_GOBP_AllPathways_noPFOCR_no_GO_iea_September_01_2025_ensembl.gmt
+</pre>
+
+Then changed them to 
+<pre>
+  gsea_jar: /home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/GSEA_4.4.0/gsea-cli.sh
+  working_dir: /home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/GSEA
+  output_dir: /home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/data/processed
+  analysis_name: mesenchymal vs immuno
+  rnk_file: /home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/data/raw/MesenvsImmuno_RNASeq_ranks.rnk
+  run_gsea: true
+  dest_gmt_file: /home/rstudio/projects/BCB420/Yuxi_Zhang/in_class_exercises/GSEA/data/raw/Human_GOBP_AllPathways_noPFOCR_no_GO_iea_March_02_2026_symbol.gmt
+</pre>
+2. 
+Problem encountered: Unsupported major.minor version 61.0
+
+Solution: 
+Ran these commands in the RStudio Terminal tab:
+
+<pre>
+sudo apt-get update
+sudo apt-get install -y openjdk-17-jdk
+</pre>
+
+3.
+Problem encountered right after trying to use the 2nd solution:
+<pre>
+sudo apt-get update
+
+sudo apt-get install -y openjdk-17-jdk
+
+[sudo] password for rstudio: 
+
+rstudio is not in the sudoers file.  This incident will be reported.
+</pre>
+By default, many RStudio Docker images (like the ones from Rocker or Bioconductor) do not give the rstudio user sudo (administrator) privileges for security reasons.
+
+Solution:
+
+Open Mac Terminal <br>
+Find your container ID by running: docker ps <br>
+Run the install command as root (the super-user):
+<pre>
+docker exec -u 0 -it [CONTAINER_ID] apt-get update
+docker exec -u 0 -it [CONTAINER_ID] apt-get install -y openjdk-17-jdk
+
+</pre>
+
+= Homework Questions = 
+
+==1. Explain the reasons for using each of the above parameters.==
+
+;Max Geneset Size: 200	
+
+Prevents "bloated" or overly general pathways (like "Cellular Process") from appearing significant. Very large sets are biologically vague and can dilute the enrichment signal.
+
+;Min Geneset Size: 15	
+
+Ensures statistical power. Sets with fewer than 15 genes are too small to provide a reliable enrichment score and are prone to noise or random chance.
+
+;Gene Set Permutation	
+
+In GSEA Preranked, you must use gene_set permutation (not phenotype) because you only have one ranked list. This compares your observed Enrichment Score against a null distribution created by shuffling the gene labels in the pathways.
+
+;Bader Lab (Sept 2025)	
+
+Using a specific, dated version ensures reproducibility. The Bader Lab sets are preferred over standard MSigDB because they integrate multiple sources (GO, Reactome, Panther) into a single, comprehensive file. 
+
+==2. What is the top gene set returned for the Mesenchymal sub type? What is the top gene set returned for the Immunoreactive subtype?==
+
+Top gene set for the Mesenchymal sub type = HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION
+Top gene set for the Immunoreactive sub type = HALLMARK_INTERFERON_ALPHA_RESPONSE
+
+== For each of the genesets answer the below questions:==
+
+;a) What is its pvalue, ES, NES and FDR associated with it.
+
+HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION: 
+* ES (Enrichment Score): 0.8604
+* NES (Normalized ES): 2.5612
+* Nominal p-value: 0.0 (This means $p < 0.001$)
+* FDR q-value: 0.0 (Extremely significant)
+
+HALLMARK_INTERFERON_ALPHA_RESPONSE: 
+* ES (Enrichment Score): -0.8528 
+* NES (Normalized ES): -2.9557
+* Nominal p-value: 0.0 (This means $p < 0.001$)
+* FDR q-value: 0.0 (Extremely significant)
+
+;b) How many genes in its leading edge?
+
+HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION: 
+* There are 86 genes in the leading edge
+* tags=56%
+
+HALLMARK_INTERFERON_ALPHA_RESPONSE: 
+* There are 59 genes in the leading edge
+* tags=72%
+
+;c) What is the top gene associated with this geneset.
+
+HALLMARK_EPITHELIAL_MESENCHYMAL_TRANSITION: 
+* Top Gene associated: FBN1  
+* Rank Metric Score: 32.40
+* Rank in Gene List: 2
+
+HALLMARK_INTERFERON_ALPHA_RESPONSE: 
+* Top Gene associated: PROCR  
+* Rank Metric Score: -17.967
+* Rank in Gene List: 15190
+
+
+== References == 
+https://risserlin.github.io/CBW_pathways_workshop_R_notebooks/run-gsea-from-within-r.html
 
