@@ -1,1 +1,23 @@
-vv
+= Instructions: Practise using Cytoscape =
+
+The goal of this exercise is to learn how to create a network in Cytoscape and customize id. In this example, the proteins are the entities represented as nodes in the network and known physical interactions are the connections between the proteins that are represented as edges. We will overlay 2 additional pieces of information about these proteins, mutation information per protein as node color and mutation expression as node size.
+
+= Procedure = 
+
+== Duration == 
+* Estimated: 1hr 
+* Actual: 1hr 
+* Date start: 03-07-2026
+* Date end: 03-07-2026 
+
+== Preperation == 
+
+1. Followed guide from: Module 3 Lab Primer: Cytoscape Primer
+
+2. Downloaded Cytoscape 3.10.4 for MacOS 
+
+3. Downloaded files networktable.txt and nodeattribute.txt
+
+
+== References == 
+https://baderlab.github.io/CBW_Pathways_2024/cytoscape_mod3.html
