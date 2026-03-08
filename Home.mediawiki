@@ -48,7 +48,7 @@ Reading week
 === [[HW ‐ GSEA|HW ‐ GSEA]] ===
 
 == WEEK 9 == 
-=== [[HW ‐ Cytoscape|HW ‐ Cytoscape]] ===
+=== [[Cytoscape|Cytoscape]] ===
 
 == WEEK 10 == 
 === [[Assignment #2 ‐ Data set Pathway and Network Analysis|Assignment #2 ‐ Data set Pathway and Network Analysis]] ===
