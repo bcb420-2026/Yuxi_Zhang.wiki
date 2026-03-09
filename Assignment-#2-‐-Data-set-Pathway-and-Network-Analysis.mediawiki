@@ -1,8 +1,8 @@
 = Obejctive =
-* Clean the data and map to HUGO symbols 
-* Apply Normalization
-* Differential Gene Expression
-* Interpret, and document
+* Take the ranked data created in Assignment #1
+* Perform thresholded and non-thresholded pathway analysis
+* Aummarize and visualize results using Cytoscape and the Enrichment map pipeline
+
 
 = Duration =
 Expected: 15 hr <br>
@@ -11,177 +11,350 @@ Date started: 02-03-2026 <br>
 Date ended: 02-0x-2026
 
 = Introduction =
-The GSE234357 dataset investigates the complex pathophysiology of acute graft-versus-host disease (aGvHD) in individuals following allogeneic hematopoietic stem cell transplantation (aHSCT). By employing a multimodal approach—integrating single-cell RNA sequencing (scRNA-seq) with DNA-barcoded antibodies and in situ multiplexed tissue imaging (ChipCytometry)—the researchers analyzed gastrointestinal (GI) biopsies to map the immune landscape of the gut. The study specifically sought to define the spatiotemporal distribution of T cell infiltrates and integrate this with 16S microbiome data and clinical biomarkers. Key findings from this cohort highlight that high microbiome diversity and short-chain fatty acid-producing bacteria are linked to the sustenance of suppressive regulatory T cells (Tregs), while severe aGvHD is driven by the clonal expansion of CD8 T cells.
 
-https://doi.org/10.1016/j.xcrm.2023.101125
+== Dataset Selection and Biological Context == 
+For this analysis, I utilized the **GSE234357** dataset, originally published by Jarosch et al. (2023). This study investigates the transcriptomic and immune landscape of **Acute Graft-versus-Host Disease (aGvHD)** following allogeneic hematopoietic stem cell transplantation. The primary objective is to understand how the gastrointestinal (GI) microbiome influences T-cell modulations and disease severity.
 
-= Preparation  =
-# Created a new R notebook in the BCB420 RStudio Docker Image 
-# Created this journal page
-# Read through assignment criteria and installed necessary packages 
+* Platform: Multimodal single-cell RNA sequencing (scRNA-seq) with DNA-barcoded antibodies.
+* Samples: 9 total GI biopsy "pseudobulk" pools.
+* Test: 6 Colon biopsies from patients with Grade 2–4 aGvHD.
+* Control: 3 Colon biopsies from HCT patients without aGvHD (Grade 0).
+---
+
+== Next Steps for A2 ==
+
+Since I only had **one** significantly differentially expressed gene (PNMA8C) at $FDR < 0.05$, for this assignment, I should relax the threshold (e.g., use unadjusted $p < 0.01$ or $FDR < 0.2$) just for the ORA section so there's enough genes to see a pathway.
+
+<pre>
+# 1. Extract ALL genes from the edgeR test result
+all_results <- topTags(qlf, n = Inf)$table %>% 
+  tibble::rownames_to_column("SYMBOL")
+
+# 2. Apply the RELAXED threshold (Nominal P-value < 0.01 instead of FDR)
+# We also include a logFC > 1 to ensure biological magnitude
+ora_threshold_p <- 0.01
+ora_threshold_logfc <- 1
+
+# 3. Create the UP and DOWN lists for g:Profiler
+up_genes <- all_results %>%
+  filter(PValue < ora_threshold_p & logFC > ora_threshold_logfc) %>%
+  pull(SYMBOL)
+
+down_genes <- all_results %>%
+  filter(PValue < ora_threshold_p & logFC < -ora_threshold_logfc) %>%
+  pull(SYMBOL)
+
+all_ora_genes <- c(up_genes, down_genes)
+
+# 4. Print results for your report
+print(paste("Number of Up-regulated genes (p < 0.01):", length(up_genes)))
+print(paste("Number of Down-regulated genes (p < 0.01):", length(down_genes)))
+</pre>
+
 
 = Assignment Procedure Notes = 
 
-==STEP 0 & 1:== 
+== Thresholded over-representation analysis == 
 
-;Environment Setup & Data Acquisition 
-
-Rationale:
-* The first blocks ensure the computational environment is reproducible. 
-* By using requireNamespace, the script automatically manages dependencies like org.Hs.eg.db and pheatmap without failing in a fresh Docker container. 
-
-===Insight: GEO file structure===
-* I learned to check "Supplementary Files" before committing. GSE234357 provided clear gene-level matrices, saving me from the "pre-normalized" trap of other datasets.
-
-
-===Insight: Switching from GSE255243 to GSE234357 ===
-* The Problem: Results of <code> list.files("GSE255720", recursive = TRUE) </code> on my original dataset yielded <code> [1] "GSE255720_submission_normalized_counts.xlsx" </code> This means raw gene-level counts are NOT deposited as a single bulk matrix. 
-* The Fix: First - Used scRNA seq data from the same paper instead, but realised sample size was only 1. Finally - I switched datasets entirely. 
-
-
-
-==STEP 2:== 
-;Pseudobulk Assembly & Initial Assessment
-
-Rationale:
-*Since the source data is single-cell RNA-seq (scRNA-seq), it must be "pseudobulked" (summing counts across all cells per sample) to allow for standard differential expression analysis. 
-*This block converts the sparse .mtx matrices into a usable raw_counts dataframe.
-
-Plot Analysis: Pre-Normalization Distribution
-*The Plot: A boxplot of $Log2(Counts + 1)$ for all 9 samples.
-*Observation: The medians were scattered. Samples from Experiment 3 had significantly higher "spread" than Experiments 1 and 2.
-*Internal Thought: Seeing the medians unaligned made me nervous. I kept wondering if I had summed the cells incorrectly, but then I realized: this is exactly why we normalize.
-<img width="1540" height="951" alt="image" src="https://github.com/user-attachments/assets/786be4b9-5193-4efb-b75c-ede86ac433f5" />
-==STEP 3 & 4:== 
-;Gene Mapping & Conflict Resolution
-
-Rationale: Raw data uses Ensembl IDs, which are not easily interpretable. The assignment requires mapping these to unique HUGO symbols.
-
-* Unmapped Rows: Outdated or non-protein-coding IDs that didn't match the database were filtered out using filter(!is.na(SYMBOL)).
-* One-to-Many: If one Ensembl ID mapped to multiple symbols, slice(1) was used to keep the primary identifier.
-* Many-to-One: If multiple Ensembl IDs (like splice variants) mapped to the same HUGO symbol, summarise(..., max) was used. This ensures the final row names are unique HUGO symbols without artificially inflating counts by summing potentially redundant probes.
-
-===Insight: Mapping Logic and Identifier Conflicts===
-* Previous Thought Process: There was an initial assumption that mapping Ensembl IDs to HUGO symbols was a straightforward 1-to-1 conversion.
-* The Problem: The dataset presented several logical conflicts required by the assignment: unmapped rows, one-to-many mappings, and many-to-one mappings.
-* The Fix: A robust multi-step filtering and aggregation strategy was implemented:
-* Unmapped: Dropped via !is.na(SYMBOL).
-* One-to-Many: Resolved by selecting the first available symbol per ID using slice(1).
-* Many-to-One: Resolved by grouping by the HUGO Symbol and keeping the maximum expression value (max) across all associated Ensembl IDs. This prevented the artificial inflation of counts that would have occurred by summing potentially redundant splice variants.
-
-===Results===
-* The select() Conflict: Both tidyverse and AnnotationDbi use the function name select(). This caused a namespace collision that broke the mapping script. I learned to use explicit notation (AnnotationDbi::select()) to maintain code stability.
-* Pseudobulk Aggregation: Since the data started as single-cell 10x Genomics matrices, I had to sum the counts of all cells within each biological pool. This "pseudobulk" approach reduces noise and avoids p-value inflation common in cell-level analysis.
-* The HUGO Mapping Strategy: Mapping Ensembl IDs to HUGO symbols is rarely a 1:1 match.
-* One-to-Many: I used dplyr::slice(1) to pick the first valid symbol for Ensembl IDs with multiple aliases.
-* Many-to-One: For multiple Ensembl IDs mapping to one HUGO symbol, I implemented a Max-Expression rule to preserve the most robust signal.
-* Final Coverage: This process pruned the "junk" non-coding regions and outdated IDs, leaving a highly refined matrix of 24,492 unique genes.
-
-
-==STEP 5:== 
-; edgeR Normalization (TMM)
-Rationale:
-* Transitioned from simple CPM to TMM (Trimmed Mean of M-values).
-* Why TMM? Unlike CPM, which only scales by library size, TMM accounts for "composition bias." If a few genes are extremely upregulated in the IBD sample, they "soak up" reads, making other genes look downregulated; TMM corrects for this.
-
-===Insight: Scaling from CPM to TMM Normalization===
-* Initial Assumption: Simple Counts Per Million (CPM) was the first method chosen because it is intuitive for library size scaling.
-* The Improvement: After reviewing Bioconductor workflows (edgeR/limma), it was realized that CPM is insufficient for differential expression because it does not account for composition bias.
-* The Change: The workflow was upgraded to TMM (Trimmed Mean of M-values) via the calcNormFactors function in edgeR. This ensured that if a few genes were massively upregulated in the IBD biopsy, they wouldn't mathematically force other genes to appear downregulated.
-
-===Results===
-* Raw counts are fundamentally incomparable due to differences in sequencing depth (library size).
-* Library Size Variance: My samples ranged from 9.4 million to 119 million reads. Without normalization, the 119M sample would appear "up-regulated" for every single gene.
-* TMM (Trimmed Mean of M-values): I chose TMM normalization over simple "counts per million" (CPM) because TMM accounts for the composition of the RNA pool. It ensures that a few highly expressed genes don't "swallow" the library and mask the signal of lowly expressed genes.
-* The Median Check: In Figure 1, the medians were unaligned; after applying calcNormFactors(), Figure 2 showed the blue median lines perfectly aligned across all 9 samples.
-* Lesson Learned: Normalization isn't just about making the samples the same size; it's about making them biologically comparable.
-<img width="1540" height="951" alt="image" src="https://github.com/user-attachments/assets/9c3eb9f9-02b6-4f77-9882-4812691048d0" />
-
-=== Insight: The Misinterpretation of "Pre" vs. "Post" Normalization Plots ===
-* Initial Assumption: During the initial quality control step, there was confusion regarding the visual characteristics of normalized data. It was assumed that normalization would make samples look more identical in their boxplot distributions.
-* The Correction: Library Size Variance: Sample GSM7465903 and GSM7465909 sit much lower than GSM7465917. This indicates that GSM7465917 simply had more "reads" or higher sequencing depth, not necessarily higher biological activity. "Asymmetry" saw in the boxplots is partly due to sequencing depth. Shallow samples appear more "bottom-heavy" because many lowly expressed genes simply weren't caught by the sequencer.
-
-==STEP 6:==
-;MDS Diagnostics
-
-Rationale:
-*The Blocked Design: I constructed the formula as $~Batch + Group$. This tells the edgeR model: "Subtract the variance caused by the lab batch, then tell me what is left for the GvHD vs. Control comparison."
-* The QL-Pipeline: I used the Quasi-Likelihood (QL) F-test. This is the most conservative and robust method for small datasets because it estimates gene-specific variability more accurately than a standard likelihood ratio test.
-* Multiple Testing Correction: I used the Benjamini-Hochberg (BH) method to calculate the False Discovery Rate (FDR). This ensures that the one gene I found isn't just a "lucky" random occurrence among 24,000 tests.
-
-===Results===
-* The 81% Variance: Multi-dimensional scaling (MDS) revealed that Dimension 1 (the X-axis) was entirely dominated by the Batch Effect (Experiment 2 vs. Experiment 3).
-* Quantifying Outliers: Using Table 5, I identified GSM7465919 as a potential outlier ($D = 5.254$).
-* The Decision to Retain: I chose to keep all samples. With only 9 samples total, removing one would cripple my statistical power. Instead, I relied on the Blocked Linear Model to handle the variance.Justification: "The variance was biological heterogeneity, not technical failure." 
-* By keeping the sample, the analysis remains honest to the true clinical variance of GvHD.
-
-==STEP 7 & 8:==
-;Differential Expression & Statistical Rigour
-Rationale: 
-Implementing the Blocked GLM: 
-* The primary challenge was the 81% technical variance identified in the MDS plots.
-* I moved from a simple comparison to a Generalized Linear Model (GLM) with a blocked design ($~Batch + Group$) to "neutralize" technical noise and isolate the biological signal.
-* The Quasi-Likelihood (QL) F-test was chosen as the statistical engine because it is specifically designed to handle the uncertainty and high variance inherent in small sample sizes ($n=9$).
-
-Statistical Stringency and Correction:
-* I applied the Benjamini-Hochberg (BH) method to calculate the False Discovery Rate (FDR).This rigorous correction ensures that results are not just "lucky" random occurrences across 24,000 tested genes.
-* Thresholds were set at $FDR < 0.05$ and $|logFC| > 1$, prioritizing biological relevance and statistical reproducibility over a long, noisy list of potentially false positives.
-
-Plot Analysis: Volcano Plot:
-* The Visualization: The plot illustrates the relationship between the magnitude of change ($logFC$) and statistical significance ($-log10\ P-Value$).
-* The "Lone Survivor": Only one gene, PNMA8C (represented by a single red dot), successfully crossed the significance threshold.
-* Significance vs. Magnitude: The plot revealed many grey dots on the far left and right with massive fold changes that remained non-significant due to high variance across replicates.
-<img width="1344" height="960" alt="image" src="https://github.com/user-attachments/assets/cdf0131f-4f7a-438d-bff8-f627edf0ee8a" />
-
-==STEP 9:== 
-;Top Hits Visualization
-Rationale: Validating the Biological Signature:
-* The goal of this step was to visualize the expression patterns of the top 10 genes to confirm that the model successfully "found" a consistent signature despite the batch effects.
-
-Heatmap Analysis:
-* Clustering by Condition: The heatmap successfully clustered GvHD and Control samples together based on the expression of the top 10 genes, ignoring the technical gaps between experiments.
-* Biological Consistency: Clear "red" blocks (up-regulated) and "blue" blocks (down-regulated) emerged for the GvHD group relative to the Control group.
-* Immune Relevance: Beyond the significant PNMA8C, the top 10 list included T-cell markers ($TRAJ40$, $TRAJ49$) and chemokines ($CXCL14$), providing biological validation for the GvHD disease state.
-<img width="1344" height="960" alt="image" src="https://github.com/user-attachments/assets/d6c7f8bf-dd08-42e5-a652-aaa24630ba70" />
-
-===Results===
-The result—finding only one significantly differentially expressed gene ($PNMA8C$)
-* Statistical Stringency: While many genes had high fold changes, their high variance across batches led to high p-values. Only $PNMA8C$ ($FDR = 0.036$, $logFC = 9.49$) was consistent enough to survive.
-* The Biology of $PNMA8C$: Finding an immune-related signaling gene as the top hit validates the GvHD context.
-* Visualizing Success: The Volcano Plot (Figure 5) showed thousands of grey "noise" dots and a single, proud red "signal" dot.
-* Integrity over Volume: It is a common mistake to "loosen" thresholds to find more genes. I chose to maintain $FDR < 0.05$, proving that I value statistical reproducibility over a long, noisy list of potentially false positives.
-
-===Insight: Addressing the one singular significant gene===
-Potential next steps: <br>
-1) Re-evaluate the Filtering (filterByExpr)
-* In edgeR, the filterByExpr function removes genes with very low counts. If this filter is too strict, you might be throwing away genes that are actually changing but are expressed at low levels.
-* The Potential Fix: Manually adjust the min.count or min.total.count.
-* The Trade-off: If you keep more low-count genes, you increase the "Multiple Testing Burden." This means the Benjamini-Hochberg correction has to work harder, which might actually reduce the significance of genes like PNMA8C.2. 
-2) Move from QL F-test to Likelihood Ratio Test (LRT)
-* You used the Quasi-Likelihood (QL) F-test, which is the most rigorous and "honest" test in edgeR. It is designed to be conservative to prevent false positives.
-* The Change: You could try glmLRT() instead of glmQLFTest().
-* Why?: The LRT is slightly more powerful (less conservative) than the QL F-test. It might reveal more genes that are "on the edge" of significance.Warning: Scientists often view the QL F-test as the gold standard for small sample sizes ($N=9$). Moving to LRT might give you more genes, but they are more likely to be false positives.
-
-= Rmd Report Notes =
-
-# Figure caption should include: declarative title, methods, statistical information 
-# Code: include comments, do not copy anything from lectures, hide necessary code 
-# Put all question answers together at the end of the assignment 
-# Add link to journal entry 
-# Journals should show evidence of ongoing use 
-
-* Changed output to html document with the following formatting options to collapse code blocks: 
+Initially I set "significant" as TRUE the ORA function: 
 <pre>
-\output: 
-  html_document:
-    toc: true
-    code_folding: hide
-    self_contained: true
+run_ora <- function(genes) {
+  gost(
+    query = genes,
+    significant = TRUE,
+    ordered_query = FALSE,
+    exclude_iea = TRUE,
+    correction_method = "fdr",
+    organism = organism,
+    source = c("REAC", "WP", "GO:BP")
+  )
+}
+</pre>
+
+Resulted in: 
+
+<pre>
+No results to show
+Please make sure that the organism is correct or set significant = FALSE
+</pre>
+
+* Even though I have **116 Up** and **54 Down** genes, g:Profiler’s default significance threshold (FDR < 0.05) is very strict. 
+* If gene list is "weak" (meaning the genes aren't highly clustered in known pathways), g:Profiler returns **zero** significant rows.
+
+;The Solution: Adjust the Function to follow more closely with the tutorial from class (CITE: https://risserlin.github.io/CBW_pathways_workshop_R_notebooks/run-gprofiler-from-r.html) 
+
+* Force g:Profiler to give us everything it has, even if it's not "significant."
+* From tutorial: "significant - set to FALSE because we want g:Profiler to return all the results not just the ones that it deems significant by its perdetermined threshold." 
+* Prevent the `colnames` error if there are still no results.
+
+Updated `run_ora` function:
+
+<pre>
+run_ora <- function(genes) {
+  res <- gost(
+    query = genes,
+    significant = FALSE, 
+    ordered_query = TRUE,
+    exclude_iea = TRUE,
+    correction_method = "fdr",
+    organism = "hsapiens",
+    source = c("REAC", "WP", "GO:BP")
+  )
+  return(res)
+}
+
 </pre> 
 
-* To hide output chuncks: <code> {r setup, include=FALSE} </code> 
-* To add figure captions: {r, fig.cap="..."} 
+=== Interpretation: Do the over-representation results support conclusions or mechanism discussed in the original paper? ===
 
-===Insight=== 
-Spent hours figuring out why Bibltex in text citations weren't working
-Solution: 
+The original paper provide detailed over-representation and gene set enrichment analysis (GSEA) results for the single-cell RNA sequencing (scRNA-seq) data, primarily focused on conventional T cells and regulatory T cells (Tregs) in the context of GvHD severity and antibiotic exposure.
+
+;Conventional T Cells and GvHD Severity
+
+In-depth analysis of the T cell compartment revealed significant transcriptomic shifts associated with disease severity
+* Significantly Up-regulated Genes in Severe GvHD: T cells from individuals with severe GvHD exhibited a cytotoxic effector gene signature, including genes such as NKG7, GZMA, GZMK, HAVCR2, and CST7
+* Significantly Down-regulated Genes (Enriched in Mild GvHD): T cells from mild GvHD cases showed higher expression of memory-associated genes like IL7R and KLRB1, reflecting generally lower inflammation levels
+* GSEA Results: Enrichment analysis using the KEGG 2021 Human database for genes up-regulated in severe GvHD identified "Graft-versus-host disease" as the top enriched pathway
+
+Other top hits included:
+*Allograft rejection
+*Type I diabetes mellitus
+*Antigen processing and presentation
+*Autoimmune thyroid disease
+*Regulatory T Cells and Antibiotic Exposure
+
+;The sources also compared Tregs from individuals with and without systemic antibiotic (ABX) exposure.
+*Up-regulated Genes in Untreated (No ABX) Tregs: These cells showed an upregulation of genes and proteins associated with Treg signatures and functions, such as FOXP3, TNFSF4, and CTLA4
+* Surface protein expression was also enriched for markers like CD134, CD25, CD39, CCR4, and CXCR3
+*Up-regulated Genes in ABX-Exposed Tregs: Conversely, Tregs from antibiotic-exposed individuals showed an increased expression of genes typically associated with conventional effector T cells (Teff)
+* Gene Ontology (GO) Analysis: For untreated individuals, GO analysis of enriched genes in Tregs revealed pathways specifically related to *Treg functions and differentiation
+
+=== Interpretation: Can you find evidence, i.e. publications, to support some of the results that you see. How does this evidence support your results. === 
+
+
+== Non-thresholded Gene set Enrichment Analysis == 
+
+Followed the steps for the GSEA HW [[HW ‐ GSEA|HW ‐ GSEA]] 
+
+Differences: 
+
+1. Made own rank file 
+<pre>
+# 1. Create the ranked list
+# Formula: sign(logFC) * -log10(PValue)
+gsea_ranking <- all_genes %>%
+  mutate(rank_score = sign(logFC) * -log10(PValue)) %>%
+  select(SYMBOL, rank_score) %>%
+  arrange(desc(rank_score))
+
+# 2. Write to a .rnk file
+# GSEA is sensitive to headers; it's best to save without them
+write.table(gsea_ranking, 
+            file = file.path(output_dir, "GvHD_A2_Ranks.rnk"), 
+            sep = "\t", 
+            quote = FALSE, 
+            col.names = FALSE, 
+            row.names = FALSE)
+</pre>
+
+2. Instead of setting parameters <code>param:</code>, set variables instead for consistency across script 
+
+== Visualize your Gene set Enrichment Analysis in Cytoscape == 
+
+Followed the in class tutorial [[Cytoscape|Cytoscape]] 
+
+[CITE] 
+Cytoscape Primer Tutorial Links to an external site.
+Detailed tutorial on how to create Enrichment map from G:Profiler results Links to an external site.
+Detailed tutorial on how to create Enrichment map from GSEA results Links to an external site. 
+
+=== Preparation ===
+
+==== Installation ==== 
+
+Requirements: 
+
+1. Cytoscape - Version 3.10.4
+
+2. EnrichmentMap - Version 3.5.0
+
+Procedure:
+
+* Installed Cytoscape first 
+* Downloaded EnrichmentMap jar. file from available apps
+* In Cytoscape went to Apps -> App store -> Install from file 
+
+
+==== Input ==== 
+
+7 Files are needed to create the enrichment map (last two optional and skipped) 
+
+1) GMT (file containing all pathways and corresponding genes) - Human_GOBP_AllPathways_noPFOCR_no_GO_iea_March_02_2026_symbol.gmt
+<code> dest_gmt_file <- "~/projects/A2/data/raw/Human_GOBP_AllPathways_noPFOCR_no_GO_iea_March_02_2026_symbol.gmt" </code>
+
+2) Enrichments 1 (GSEA results for the “pos” basal subtype) - gsea_report_for_na_pos_1773002179308.tsv
+
+3) Enrichments 2 (GSEA results for the “neg” Classical subtype) - gsea_report_for_na_neg_1773002179308.tsv
+
+4) Expression (file containing the RNAseq data for all samples and all genes) - GvHD_Expression_Matrix.txt
+
+Generated above from A1 R notebook
+<pre>
+# 1. Extract the normalized log2-CPM values for ALL genes (not just the top 10)
+# We use the 'dge' object you already created
+full_logCPM_matrix <- edgeR::cpm(dge, log = TRUE)
+
+# 2. Convert to a data frame and ensure the Gene Symbols are a column
+# Cytoscape needs a 'Name' or 'Gene' column to match the GMT/Rank files
+expression_to_export <- as.data.frame(full_logCPM_matrix) %>%
+  tibble::rownames_to_column("Gene")
+
+# 3. Save as a tab-delimited text file for Cytoscape
+write.table(expression_to_export, 
+            file = "data/processed/GvHD_Expression_Matrix.txt", 
+            sep = "\t", 
+            quote = FALSE, 
+            row.names = FALSE)
+</pre> 
+
+5) Rank file (file that has been used as input to GSEA) - GvHD_A2_Ranks.rnk <code> gsea_ranking </code>
+
+6) Classes (define which samples are basal and which samples are classical)
+
+7) Drug target database (preselection of 7 drugs and their target genes in the post analysis exercise, http://www.drugbank.ca/) 
+
+=== Procedure === 
+
+==== Setting parameters ==== 
+
+* Positive Phenotype: GvHD 
+* Negative Phenotype: Healthy
+
+
+I had 0 gene sets at FDR < 25% for the positive phenotype.
+
+The Problem: If I follow the tutorial's Step 2b (setting FDR to 0.05), my map will be empty or very sparse.
+
+The Fix: For the purpose of this assignment, I relaex the FDR threshold to 0.1 and 0.25 (or use a nominal p-value of 0.01/0.05) just to get nodes onto the map so I can see the biological themes (like ZAP-70 or Complement). 
+
+<img width="897" height="800" alt="Screenshot 2026-03-09 at 2 03 02 PM" src="https://github.com/user-attachments/assets/5b64aa34-e430-4578-a7de-7ea15e5d2217" />
+
+;Unformatted results:
+
+FDR threshold of 0.1 - 52 nodes and 80 edges 
+
+<img width="457" height="423" alt="Screenshot 2026-03-09 at 12 46 20 PM" src="https://github.com/user-attachments/assets/e2bb70fc-5af9-4708-8e02-b92dba8f9dd0" />
+
+FDR threshold of 0.25 - 86 nodes and 202 edges 
+
+<img width="759" height="578" alt="Screenshot 2026-03-09 at 2 05 41 PM" src="https://github.com/user-attachments/assets/893296de-d135-4443-9f2d-9bcc45e2c462" />
+
+After trying FDR threshold of 0.1 and 0.25 I determined that there are more nodes for 0.25 so I carried that forward in my analysis. 
+
+;Final parameters:
+
+FDR < 0.25
+P-value < 0.05 
+[CITE:https://enrichmentmap.readthedocs.io/en/latest/Parameters.html#parameters]
+
+==== Navigate the enrichment map ====
+
+Negative NES (Blue): Pathway is enriched in the "Bottom" of your list (Control/Down-regulated).
+
+;During step 4: 
+
+4c. From the Choose column … box, select Node: NES(PAAD_Basal_vs_Classical) and set filter values from -2.242 and 0 inclusive.
+
+* If I choose 0 as the upper bound, there are no blue nodes 
+* First blue node: protein refolding appears at -1.803
+
+;Chose the following options for map layout:
+
+<img width="225" height="590" alt="Screenshot 2026-03-09 at 2 39 25 PM" src="https://github.com/user-attachments/assets/da23c05b-effa-4285-aee3-5cddc6ed3f55" />
+
+
+;Manually adjusted texts for readability  
+
+==== Analysis ====
+
+
+<img width="919" height="747" alt="Screenshot 2026-03-09 at 3 43 38 PM" src="https://github.com/user-attachments/assets/f08ee5cc-6645-47c0-8183-7bfb23842e39" />
+
+
+===== Major functional clusters observed =====
+
+;1. Immune signaling and immune response
+
+One prominent cluster involves pathways related to **immune signaling and immune cell activation**, including:
+
+* FcγRIIIa-mediated activation
+* Immunoglobulin-mediated immune response
+* B cell mediated immunity
+* Classical antibody-mediated complement activation
+
+
+;2. Protein folding and endoplasmic reticulum stress
+
+* Cellular response to unfolded protein
+* Response to unfolded protein
+* Response to endoplasmic reticulum stress
+* PERK regulated activation
+* Calnexin/calreticulin cycle
+
+;3. Protein targeting and translation initiation
+
+A cluster involving **protein targeting and translation machinery** is also present, including pathways such as:
+
+* Post-translational targeting to ER
+* Cotranslational protein targeting to membrane
+* SRP-dependent cotranslational protein targeting
+* Cap-binding complex and eIF-mediated translation initiation
+
+An edge between “cotranslational protein targeting to membrane” node and the “SRP-dependent cotranslational protein targeting” node may indicate a strong overlap in gene membership between these gene sets. 
+
+Their connection to the **translation initiation complex pathways suggests coordinated regulation of **protein synthesis and protein trafficking, processes that may be altered in stressed or highly activated immune cells.
+
+;4. Glycosylation and protein modification
+
+Another cluster contains pathways involved in **protein glycosylation and post-translational modification**, including:
+
+* Biosynthesis-linked glycosylation
+* N-glycan biosynthesis
+* Protein N-linked glycosylation
+
+
+;5. Metabolic and signaling pathways
+
+===== Additional smaller clusters include: =====
+
+* Irinotecan pathway metabolism
+* Lipid and fatty acid metabolism
+* Oxidative stress signaling pathways
+
+===== Interpretation of node color =====
+
+All nodes are blue in the network. This indicates that the enrichment map was constructed **without separating positive and negative enrichment directions**, or that the visualization is using a single color scheme.
+
+
+===== Role of edges in the network ===== 
+
+Edges represent gene overlap between pathways. The similarity threshold of **0.375** using the **combined Jaccard + overlap metric** means that two pathways are connected if they share a substantial proportion of genes.
+
+Connection between:
+
+* cotranslational protein targeting to membrane
+* SRP-dependent cotranslational protein targeting
+
+
+
+==== Theme network ====
+
+Resource:  https://baderlab.github.io/EnrichmentMap_Protocol/annotate.html
+
+;Procedures:
+1. Find the three bars button on the left tab
+2. Select "Collapse All" 
+
+---
+
+
