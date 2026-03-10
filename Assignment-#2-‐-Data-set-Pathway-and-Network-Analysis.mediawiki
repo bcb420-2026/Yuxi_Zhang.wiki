@@ -352,12 +352,37 @@ Resource:  https://baderlab.github.io/EnrichmentMap_Protocol/annotate.html
 
 ;Procedures:
 1. Find the three bars button on the left tab
+
 2. Select "Collapse All" 
 
 
 == Interpretation == 
 
 
+== Docker == 
+
+Issue:
+<pre>
+(base) yuxi@MacBook-Pro-215 ~ % docker run --rm -it -v "$(pwd)":/home/rstudio/projects --user rstudio risserlin/bcb420-base-image /usr/local/bin/R -e "rmarkdown::render('/home/rstudio/projects/A2/Assignment2_Yuxi_Zhang.Rmd')"
+Unable to find image 'risserlin/bcb420-base-image:latest' locally
+docker: Error response from daemon: failed to resolve reference "docker.io/risserlin/bcb420-base-image:latest": docker.io/risserlin/bcb420-base-image:latest: not found
+
+Run 'docker run --help' for more information
+(base) yuxi@MacBook-Pro-215 ~ % 
+</pre>
+
+Troubleshooting steps:
+Checked tags in: 
+<pre>
+https://hub.docker.com/r/risserlin/bcb420-base-image/tags
+</pre>
+
+Correct command:
+<pre>
+docker run --platform linux/amd64 --rm -it -v "$(pwd)":/home/rstudio/projects --user rstudio risserlin/bcb420-base-image:winter2026 /usr/local/bin/R -e "rmarkdown::render('/home/rstudio/projects/Assignment2_Yuxi_Zhang.Rmd')"
+</pre> 
+
 ---
+
 
 
