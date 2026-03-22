@@ -73,7 +73,9 @@ The new top temrs are:
 
 The gene set aligns with immunoreactive ovarian cancer expression subtype as suggested by  (G. M. Chen et al., 2018). 
 
+== Conclusion == 
 
+The process was fairly simple. It took some time for me to realise what the instructions meant by "Multiple hypothesis testing - Benjamini hochberg" because it seems like the variable name changed. 
 
 == References == 
 https://q.utoronto.ca/courses/415975/assignments/1653022
