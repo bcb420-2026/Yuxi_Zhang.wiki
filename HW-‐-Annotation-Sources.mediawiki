@@ -77,6 +77,10 @@ OMIM integrates multiple identifier systems:
 *HGNC gene symbols
 *Ensembl Gene IDs
 
+= Conclusion = 
+* This has been the most simple HW task so far
+* Didn't encounter any issues there were no procedures to follow
+
 == References == 
 https://q.utoronto.ca/courses/415975/assignments/1653020?module_item_id=7359403
 https://www.bioconductor.org/help/course-materials/2015/BioC2015/Annotation_Resources.html 
