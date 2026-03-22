@@ -1,1 +1,84 @@
-v
+= Instructions: G:Profiler =
+
+Use this list of genes:genelist.txtas your query set and run a g:profilerLinks to an external site. enrichment analysis with the following parameters:
+
+*Data sources : Reactome, Go biologoical process, and Wiki pathways
+*Multiple hypothesis testing - Benjamini hochberg
+
+Answer the questions below:
+
+#What is the top term returned in each data source?
+#How many genes are in each of the above genesets returned? (hint, in the Detailed results tab of g:profiler results if you click on the arrows next to the stats heading you will be able to see the number of genes in a term, number of genes in your query and number of genes in your query that are also in your term)
+#How many genes from our query are found in the above genesets?
+#Change g:profiler settings so that you limit the size of the returned genesets. Make sure the returned genesets are between 5 and 200 genes in size. Did that change the results?
+#Which of the 4 ovarian cancer expression subtypes do you think this list represents?
+#Bonus: The top gene returned for this comparison is TFEC (ensembl gene id:ENSG00000105967). Is it found annotated in any of the pathways returned by g:profiler for our query? What terms is it associated with it g:profiler?
+Don't forget to update your journal with your results.
+
+
+
+= Procedure = 
+
+== Duration == 
+* Estimated: 1hr 
+* Actual: 1hr 
+* Date start: 03-09-2026
+* Date end: 03-09-2026 
+
+== Preparation == 
+
+1. Chose g:GOSt - performs functional enrichment analysis, also known as over-representation analysis (ORA) or gene set enrichment analysis
+
+2. Downloaded raw file of genelist.txt and uploaded to "Upload query"
+
+3. Under "Databases", I unselected anything that's not: Reactome, Go biologoical process, and Wiki pathways
+
+4. Under "Advanced options" -> "Significance threshold " I chose Benjamini hochberg
+
+5. Click on "Run query" 
+
+== Answers == 
+
+===What is the top term returned in each data source?===
+
+*In GO:PB I got immune system process
+*In Reactome I got immune system
+*In Wiki pathways I got allograft rejection
+
+
+===How many genes are in each of the above genesets returned? (hint, in the Detailed results tab of g:profiler results if you click on the arrows next to the stats heading you will be able to see the number of genes in a term, number of genes in your query and number of genes in your query that are also in your term)===
+
+*2871 genes in immune system process
+*2085 genes in immune system
+*88 genes in allograft rejection
+
+
+===How many genes from our query are found in the above genesets?===
+
+*292 genes in immune system process
+*220 genes in immune system
+*32 genes in allograft rejection
+
+===Change g:profiler settings so that you limit the size of the returned genesets. Make sure the returned genesets are between 5 and 200 genes in size. Did that change the results?===
+
+Yes
+
+The new top temrs are:
+
+*In GO:PB I got antigen processing and presentatio
+*In Reactome I got immunoregulatory interactions between a Lymphoid and a non-Lymphoid cell
+*In Wiki pathways I got allograft rejection
+
+===Which of the 4 ovarian cancer expression subtypes do you think this list represents?===
+
+The gene set aligns with immunoreactive ovarian cancer expression subtype as suggested by  (G. M. Chen et al., 2018). 
+
+
+
+== References == 
+https://q.utoronto.ca/courses/415975/assignments/1653022
+
+https://biit.cs.ut.ee/gprofiler/gost
+
+https://aacrjournals.org/clincancerres/article/24/20/5037/258171/Consensus-on-Molecular-Subtypes-of-High-Grade
+
