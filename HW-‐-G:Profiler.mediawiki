@@ -32,8 +32,11 @@ Don't forget to update your journal with your results.
 2. Downloaded raw file of genelist.txt and uploaded to "Upload query"
 
 3. Under "Databases", I unselected anything that's not: Reactome, Go biologoical process, and Wiki pathways
+<img width="650" height="662" alt="Screenshot 2026-03-22 at 12 27 27 PM" src="https://github.com/user-attachments/assets/ad6c81c6-50a2-4c22-a6ac-66e8561f1ea6" />
 
 4. Under "Advanced options" -> "Significance threshold " I chose Benjamini hochberg
+
+<img width="1280" height="852" alt="image" src="https://github.com/user-attachments/assets/c30b2cfc-2084-4e75-83e8-ab9f52f63e43" />
 
 5. Click on "Run query" 
 
