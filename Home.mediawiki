@@ -17,7 +17,7 @@ Course: BCB420H1 - 2026 Winter
 
 == WEEK 1 == 
 ===[[LEC‐1|LEC-1]]===
-===[[HW‐1|HW-1]]===
+===[[HW ‐ Account Setup|HW ‐ Account Setup]]===
 ===[[Basic-course-info-notes|Basic course info notes]] ===
 
 
