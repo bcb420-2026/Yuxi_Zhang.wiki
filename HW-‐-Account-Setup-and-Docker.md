@@ -1,4 +1,16 @@
 # Task - account setup 
+
+## Duration
+Expected: 20 min
+
+Actual: 15 min 
+
+Date started: Jan 7th 
+
+Date ended: Jan 7th
+
+## Instructions 
+
 * submit issue in the [Student Wiki repo - issuesLinks to an external site.](https://github.com/bcb420-2026/Student-Wiki/issues) with your github name ( You will not be able to do the following until you have been added to the bcb420 repository so please do not submit your issue last minute )
 * Set up your Student Wiki Page in the repo that you get added to.
 * Start your course journal on your repo wiki.
@@ -11,10 +23,22 @@
 * Accepted invites to repo and student group
 * Created new Yuxi_Zhang repo and this wiki page
 * Linked wiki url to BCB420 repo 
+* For more journal entry guidance see wiki page at: https://github.com/bcb420-2026/Yuxi_Zhang/wiki/Basic-course-info-notes
 
 ***
 
 # Homework assignment (Journal entry) - Docker
+
+## Duration
+Expected: 30 min
+
+Actual: 30 min 
+
+Date started: Jan 7th 
+
+Date ended: Jan 7th
+
+## Instructions 
 * Create your own Docker image built from the course base docker image [bcb420-base-imag](https://q.utoronto.ca/(https//hub.docker.com/repository/docker/risserlin/bcb420-base-image)e.
 * Add additional libraries to the image:
 * [DESeq2Links to an external site.](https://bioconductor.org/packages/release/bioc/html/DESeq2.html)
@@ -85,3 +109,8 @@ git add path_to_notebook
 git pull origin main --rebase
 git push origin main
 ```
+
+## Conclusions and lessons 
+* Need to make sure that Docker is running before attempting to connect to local host
+* Open Docker app for troubleshooting and error messages 
+* Sometimes localhost link needs to be re-typed 
