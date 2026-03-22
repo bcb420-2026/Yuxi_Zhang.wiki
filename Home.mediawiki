@@ -5,7 +5,7 @@ This journal is created with the help of [https://meta.wikimedia.org/wiki/Help:H
 
 __NOTOC__
 
-= User page = 
+= Student Information = 
 Name: Yuxi Zhang <br>
 Program: Bioinformatics & Computational Biology (Specialist), Computer Science (Major) <br>
 Year: 4th year undergraduate <br>
@@ -13,62 +13,39 @@ Email: yuxii.zhang@mail.utoronto.ca<br>
 
 Course: BCB420H1 - 2026 Winter
 
-= Journal = 
+= Journal Entries = 
 
-== WEEK 1 == 
-===[[LEC‐1|LEC-1]]===
+== Homework Assignments ==
 ===[[HW ‐ Account Setup and Docker|HW ‐ Account Setup and Docker]]===
-===[[Basic-course-info-notes|Basic course info notes]] ===
-
-
-== WEEK 2 == 
-===[[LEC‐2|LEC-2]]===
-=== [[R basics notes | R basics notes]]===
-=== [[Bioinfo Basics notes | Bioinfo Basics notes]]===
-
-== WEEK 3 == 
-===[[LEC‐3|LEC-3]]===
 ===[[HW ‐ GEO exploration|HW ‐ GEO exploration]]===
-
-== WEEK 4 == 
-===[[LEC‐4|LEC-4]]===
 === [[HW ‐ Dataset Selection|HW ‐ Dataset Selection]] ===
-
-== WEEK 5 == 
-===[[LEC‐5|LEC-5]]===
-=== [[Assignment #1 ‐ Data set selection, clean and scoring| Assignment #1 ‐ Data set selection, clean and scoring]] ===
 === [[HW ‐ Annotation Sources|HW ‐ Annotation Sources]] ===
 === [[HW ‐ G:Profiler|HW ‐ G:Profiler]] ===
-
-== WEEK 6 == 
-Assignment 1 due 
-
-== WEEK 7 ==
-Reading week 
-
-== WEEK 8 == 
 === [[HW ‐ GSEA|HW ‐ GSEA]] ===
 
-== WEEK 9 == 
-=== [[Cytoscape|Cytoscape]] ===
 
-== WEEK 10 == 
+== Assignment Documentation ==  
+=== [[Assignment #1 ‐ Data set selection, clean and scoring| Assignment #1 ‐ Data set selection, clean and scoring]] ===
 === [[Assignment #2 ‐ Data set Pathway and Network Analysis|Assignment #2 ‐ Data set Pathway and Network Analysis]] ===
 
+== R Notes ==
+===[[Basic-course-info-notes|Basic course info notes]] ===
+=== [[R basics notes | R basics notes]]===
+=== [[Bioinfo Basics notes | Bioinfo Basics notes]]===
+=== [[Cytoscape|Cytoscape]] ===
+
+== Lectures ==
+===[[LEC‐1|LEC-1]]===
+===[[LEC‐2|LEC-2]]===
+===[[LEC‐3|LEC-3]]===
+===[[LEC‐4|LEC-4]]===
+===[[LEC‐5|LEC-5]]===
+
+
 {{Vspace}}
 
 ----
 
-<!-- Footnotes -->
-==Notes and References==
-<references />
-
-{{Vspace}}
-
-<!-- Category and Footer -->
-[[Category:BCH441-2019_Journal]]
-
-----
 
 {{CC-BY}}
 
