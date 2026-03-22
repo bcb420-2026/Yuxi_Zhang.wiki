@@ -28,7 +28,7 @@ Course: BCB420H1 - 2026 Winter
 
 == WEEK 3 == 
 ===[[LEC‐3|LEC-3]]===
-===[[HW - GEO-exploration|HW - GEO-exploration]]===
+===[[HW ‐ GEO exploration|HW ‐ GEO exploration]]===
 
 == WEEK 4 == 
 ===[[LEC‐4|LEC-4]]===
