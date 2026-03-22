@@ -1,1 +1,83 @@
-cc
+= Instructions: Annotation Sources=
+
+Find an annotation data set (excluding GO and Reactome which I have outlined below as an example) for human genes - any data set that adds functional, process, location, disease status ... to a set of genes.
+
+Find out the following information:
+
+#What sort of data is it? What sort of information does it offer us?
+#When and where was it published? Was it published?
+#Is this annotation set updated regularly or is it a static source?
+#Where can I find this data? (link to the download web address or ftp site or publication where it can be found)
+#How is the data formatted and released? Does it exist in some sort of standard file format?
+#What identifiers are associated with these annotations?
+
+
+
+= Procedure = 
+
+== Duration == 
+* Estimated: 30 min 
+* Actual: 30 min
+* Date start: 02-24-2026
+* Date end: 02-24-2026 
+
+== Annotation resource chose: OMIM == 
+
+== Answers ==
+
+===What sort of data is it? What sort of information does it offer us?===
+OMIM (Online Mendelian Inheritance in Man) is a gene–disease annotation database. It links human genes to genetic disorders and phenotypes
+
+Contains:
+*Gene function descriptions
+*Disease associations
+*Inheritance patterns
+*Clinical summaries
+*It is considered a curated knowledge base (manual + literature-based)
+
+===When and where was it published? Was it published?===
+
+First developed at Johns Hopkins University
+
+Key publication:Amberger et al., Nucleic Acids Research (2019)
+
+OMIM has existed since the 1960s (original book form) and moved online later
+
+===Is this annotation set updated regularly or is it a static source?===
+
+Yes — continuously updated
+
+OMIM is described as updated daily
+
+;Where can I find this data? (link to the download web address or ftp site or publication where it can be found)
+https://www.omim.org/
+
+
+===How is the data formatted and released? Does it exist in some sort of standard file format?===
+
+OMIM data is distributed as:
+
+*Text files (e.g., mim2gene.txt)
+*API responses (JSON format)
+
+Example structure:
+
+Tab-delimited mapping files
+
+JSON entries with:
+*Gene descriptions
+*Phenotype descriptions
+*Literature references
+
+===What identifiers are associated with these annotations?===
+
+OMIM integrates multiple identifier systems:
+* MIM ID (primary identifier)
+*Entrez Gene ID (NCBI)
+*HGNC gene symbols
+*Ensembl Gene IDs
+
+== References == 
+https://q.utoronto.ca/courses/415975/assignments/1653020?module_item_id=7359403
+https://www.bioconductor.org/help/course-materials/2015/BioC2015/Annotation_Resources.html 
+https://illumina.github.io/IlluminaConnectedAnnotationsDocumentation/3.25/data-sources/omim/?utm_source=chatgpt.com 
