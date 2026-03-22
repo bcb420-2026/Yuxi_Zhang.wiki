@@ -38,6 +38,7 @@ Course: BCB420H1 - 2026 Winter
 ===[[LEC‐5|LEC-5]]===
 === [[Assignment #1 ‐ Data set selection, clean and scoring| Assignment #1 ‐ Data set selection, clean and scoring]] ===
 === [[HW ‐ Annotation Sources|HW ‐ Annotation Sources]] ===
+=== [[HW ‐ G:Profiler|HW ‐ G:Profiler]] ===
 
 == WEEK 6 == 
 Assignment 1 due 
