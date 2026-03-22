@@ -56,6 +56,8 @@ Series GSE255720
 == Conclusions == 
 * Relatively easy to search for data given the right search options 
 * Need to ensure now that data is usable and not preprocessed already 
+* BulkRNASeq preferred over SCRna 
+* Some files available have been pre-processd and normalized 
 
 == References == 
 https://www.ncbi.nlm.nih.gov/geo/
