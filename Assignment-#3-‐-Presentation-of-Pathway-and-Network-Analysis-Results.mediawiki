@@ -1,1 +1,63 @@
-ff
+= Obejctive =
+* Develop skills in scientific communication and visualization.
+* Summarize complex bioinformatics analyses in a clear and concise format.
+* Compare and interpret pathway analysis results.
+* Provide constructive feedback through peer review.
+
+
+= Duration =
+Expected: 15 hr <br>
+Actual: 15 hr <br>
+Date started: 03-27-2026 <br>
+Date ended: 03-31-2026
+
+
+= Assignment Procedure Notes = 
+
+== Introduction Slides  == 
+
+*Introduction was fairly simple as I already had everything documented from the Rmd notebooks for Assignments #1 and #2
+* Did some more reading on the cohort taken i.e. colon biopsies of colon cancer patients 
+* Took screenshot from Figure 1 of the original paper 
+<img width="232" height="262" alt="image" src="https://github.com/user-attachments/assets/317b5356-8526-4780-98e2-dd64d28ea845" />
+
+== Normalization and Scoring Slides ==
+
+* Took graphs I used from Assingment #1 including the post-normalization box-plot and volcanoe and heatmaps
+* Described function used and rationale 
+* Tried to link methods to how its compatible with single cell RNA-seq data as I wanted to highlight that I intentionally considered differences between scRNA seq and bulk RNA seq 
+* Highlighted the low number of significant hits with an FDR of 0.05 then mentioned that later on in Assingment #2 that I relaxed the thresholds - used p-value for ORA instead 
+
+
+=== Insights === 
+* Had trouble understanding what the assignment instructions meant by "Scoring" 
+* After asking friends we came to the consensus that it means what statistical threshold score we used e.g. P-value, Z-score for the significant hits 
+
+== GSEA slides == 
+* Briefly talked about the parameters I used and the rationale 
+* Made a summary table of the results I got as I didn't want to overcrowd the slides 
+<img width="365" height="215" alt="image" src="https://github.com/user-attachments/assets/fa3851bc-581f-4e53-988e-faf3c3dfdd82" />
+
+== Cytoscape Slides == 
+* Included the full publication-worthy enrichment map as I gave an overview of results 
+* Highlighted the fact that it was all down-regulated 
+* For themes I also briefly talked about the most interesting ones but didn't go into detail of how its linked to the disease for time's sake 
+
+== Comparison Slides == 
+* Highlighted that I got pathways that made more sense with the context of the disease with GSEA than with ORA 
+
+== Key Insights Slides == 
+* This is where I wanted to get the extra mark of talking about specific pathways and linking them to literature
+* I also linked a novel pathway that my cytoscape found 
+* I also highlighted that my results are useful because the original authors focused on the positively enriched pathways 
+
+= Conclusion = 
+* It was hard packing everything in the rubric into the slides under the 7 minute time limit 
+* I tried to focus on the rationale for my analysis parameters and methods 
+* Everything else was smooth as I had documented everything on the journal entries of Rmd
+
+
+---
+
+
+
