@@ -27,6 +27,7 @@ Course: BCB420H1 - 2026 Winter
 == Assignment Documentation ==  
 === [[Assignment #1 ‐ Data set selection, clean and scoring| Assignment #1 ‐ Data set selection, clean and scoring]] ===
 === [[Assignment #2 ‐ Data set Pathway and Network Analysis|Assignment #2 ‐ Data set Pathway and Network Analysis]] ===
+=== [[Assignment #3 ‐ Presentation of Pathway and Network Analysis Results|Assignment #3 ‐ Presentation of Pathway and Network Analysis Results]] ===
 
 == R Notes ==
 ===[[Basic-course-info-notes|Basic course info notes]] ===
